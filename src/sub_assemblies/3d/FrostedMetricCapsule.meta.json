@@ -1,0 +1,38 @@
+{
+  "id": "3d.FrostedMetricCapsule",
+  "boundingBox": {
+    "x": 2.35,
+    "y": 1.5,
+    "z": 0.91
+  },
+  "pivots": {
+    "center": [0, 0, 0],
+    "base": [0, -0.78, 0]
+  },
+  "sockets": {
+    "metricBaseAnchor": [0, -0.78, 0],
+    "ambientBounceLightTarget": [0, 0.95, 0.45],
+    "subscriptLabelSlot": [0.85, -0.68, 0.28]
+  },
+  "cssVariables": {
+    "--cap-glass-tint": "#FF7A29",
+    "--cap-neon-amber": "#FFFFFF",
+    "--cap-attenuation-amber": "#F26B1C",
+    "--cap-glass-roughness": "0.34",
+    "--cap-glass-transmission": "0.58",
+    "--cap-shadow-color": "#1C0E05"
+  },
+  "pbrSlots": [
+    "albedo",
+    "normal",
+    "roughness",
+    "metallic",
+    "emissive",
+    "ao"
+  ],
+  "progressTimeline": {
+    "coreScatterPhase": [0.0, 0.5],
+    "specularTiltAndDropletDriftPhase": [0.5, 1.0],
+    "maxTiltDegrees": 8
+  }
+}

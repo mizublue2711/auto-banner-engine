@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "items": {
+    "3d.FrostedMetricCapsule": {
+      "id": "3d.FrostedMetricCapsule",
+      "domain": "3d",
+      "slug": "FrostedMetricCapsule",
+      "adapter": "banner",
+      "file": "src/sub_assemblies/3d/FrostedMetricCapsule.tsx",
+      "metaFile": "src/sub_assemblies/3d/FrostedMetricCapsule.meta.json",
+      "sha256": "d47f3de1b8a6fc9d0f2e42be2e23ecdd6ef45acd6883e9a2fe3941b89fbd9437",
+      "updatedAt": "2026-11-28T18:58:51.625Z"
+    },
+    "3d.MatteBasaltPedestal": {
+      "id": "3d.MatteBasaltPedestal",
+      "domain": "3d",
+      "slug": "MatteBasaltPedestal",
+      "adapter": "banner",
+      "file": "src/sub_assemblies/3d/MatteBasaltPedestal.tsx",
+      "metaFile": "src/sub_assemblies/3d/MatteBasaltPedestal.meta.json",
+      "sha256": "5332ebe100550229eaaf53189a654060281bd891fbea522efa77f86fcdbfc3d3",
+      "updatedAt": "2026-11-29T03:42:56.940Z"
+    },
+    "3d.ObsidianIkebanaBranch": {
+      "id": "3d.ObsidianIkebanaBranch",
+      "domain": "3d",
+      "slug": "ObsidianIkebanaBranch",
+      "adapter": "banner",
+      "file": "src/sub_assemblies/3d/ObsidianIkebanaBranch.tsx",
+      "metaFile": "src/sub_assemblies/3d/ObsidianIkebanaBranch.meta.json",
+      "sha256": "48501ebd04209d6e0793aaa48de7ceabceebf85e841771d308402210c2091a52",
+      "updatedAt": "2026-11-29T03:42:56.945Z"
+    },
+    "3d.CircularHaloMirror": {
+      "id": "3d.CircularHaloMirror",
+      "domain": "3d",
+      "slug": "CircularHaloMirror",
+      "adapter": "banner",
+      "file": "src/sub_assemblies/3d/CircularHaloMirror.tsx",
+      "metaFile": "src/sub_assemblies/3d/CircularHaloMirror.meta.json",
+      "sha256": "a641dd4d32019645a035796640fb1d5f1391249b77435d2d5cf56c861e28beff",
+      "updatedAt": "2026-11-29T03:43:01.084Z"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "3d.MatteBasaltPedestal",
+  "boundingBox": {
+    "x": 2.36,
+    "y": 0.298,
+    "z": 2.36
+  },
+  "pivots": {
+    "base": [0, 0, 0],
+    "center": [0, 0.14, 0]
+  },
+  "sockets": {
+    "pedestalBaseAnchor": [0, 0, 0],
+    "pedestalTopAnchor": [0, 0.28, 0],
+    "contactShadowTarget": [0, 0.01, 0]
+  },
+  "assemblyPresets": {
+    "obsidianZenPodiumSetOffset": [0, 0, 0]
+  },
+  "cssVariables": {
+    "--cap-pedestal-color": "#141518",
+    "--cap-pedestal-roughness": "0.85",
+    "--cap-pedestal-metalness": "0.04"
+  },
+  "pbrSlots": [
+    "albedo",
+    "normal",
+    "roughness",
+    "metallic",
+    "emissive",
+    "ao"
+  ],
+  "progressTimeline": {
+    "rimSettlePhase": [0.0, 1.0],
+    "envIntensityRange": [0.65, 1.15],
+    "chamferRoughnessRange": [0.88, 0.74]
+  }
+}

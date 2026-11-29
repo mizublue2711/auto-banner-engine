@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "lastAudited": "2026-11-29T10:45:00.000Z",
+  "items": [
+    {
+      "id": "3d.CircularHaloMirror",
+      "name": "CircularHaloMirror",
+      "domain": "3d",
+      "category": "zen-obsidian",
+      "description": "Full intact circular reflective obsidian disc with chamfered bezel and radial ground halo",
+      "componentPath": "src/sub_assemblies/3d/CircularHaloMirror.tsx",
+      "metaPath": "src/sub_assemblies/3d/CircularHaloMirror.meta.json",
+      "hasProgressProp": true,
+      "exportName": "CircularHaloMirror"
+    },
+    {
+      "id": "3d.FrostedMetricCapsule",
+      "name": "FrostedMetricCapsule",
+      "domain": "3d",
+      "category": "korean-cosmetic",
+      "description": "Volumetric frosted opal metric capsule with extruded Helvetiker bold glyphs and serum droplets",
+      "componentPath": "src/sub_assemblies/3d/FrostedMetricCapsule.tsx",
+      "metaPath": "src/sub_assemblies/3d/FrostedMetricCapsule.meta.json",
+      "hasProgressProp": true,
+      "exportName": "FrostedMetricCapsule"
+    },
+    {
+      "id": "3d.FrostedStageCapsule",
+      "name": "FrostedStageCapsule",
+      "domain": "3d",
+      "category": "korean-cosmetic",
+      "description": "Floating vertical frosted stage capsule with amber luminous serum core and display mount",
+      "componentPath": "src/sub_assemblies/3d/FrostedStageCapsule.tsx",
+      "metaPath": "src/sub_assemblies/3d/FrostedStageCapsule.meta.json",
+      "hasProgressProp": true,
+      "exportName": "FrostedStageCapsule"
+    },
+    {
+      "id": "3d.MatteBasaltPedestal",
+      "name": "MatteBasaltPedestal",
+      "domain": "3d",
+      "category": "zen-obsidian",
+      "description": "Low monolithic cylindrical matte basalt pedestal with chamfered rim for luxury product staging",
+      "componentPath": "src/sub_assemblies/3d/MatteBasaltPedestal.tsx",
+      "metaPath": "src/sub_assemblies/3d/MatteBasaltPedestal.meta.json",
+      "hasProgressProp": true,
+      "exportName": "MatteBasaltPedestal"
+    },
+    {
+      "id": "3d.ObsidianIkebanaBranch",
+      "name": "ObsidianIkebanaBranch",
+      "domain": "3d",
+      "category": "zen-obsidian",
+      "description": "Asymmetrical botanical ikebana branch sculpture rendered with lustrous obsidian glass shader",
+      "componentPath": "src/sub_assemblies/3d/ObsidianIkebanaBranch.tsx",
+      "metaPath": "src/sub_assemblies/3d/ObsidianIkebanaBranch.meta.json",
+      "hasProgressProp": true,
+      "exportName": "ObsidianIkebanaBranch"
+    },
+    {
+      "id": "stage.MasterStageOption2",
+      "name": "MasterStageOption2",
+      "domain": "stage",
+      "category": "master-stage",
+      "description": "Obsidian Lab & Volumetric Carrot Spot backdrop with calibrated lighting rig and post-processing",
+      "componentPath": "src/sub_assemblies/stage/MasterStageOption2.tsx",
+      "metaPath": "src/sub_assemblies/stage/MasterStageOption2.meta.json",
+      "hasProgressProp": false,
+      "exportName": "MasterStageOption2"
+    }
+  ]
+}

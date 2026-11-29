@@ -1,0 +1,41 @@
+{
+  "id": "3d.ObsidianIkebanaBranch",
+  "boundingBox": {
+    "x": 0.78,
+    "y": 1.5,
+    "z": 0.56
+  },
+  "pivots": {
+    "base": [0, 0, 0],
+    "center": [0.25, 0.72, 0.0]
+  },
+  "sockets": {
+    "rootAnchor": [0, 0, 0],
+    "lowerSproutTip": [-0.1, 0.55, 0.2],
+    "midFlankTip": [0.2, 0.95, -0.25],
+    "upperCrownTip": [0.6, 1.35, 0.25],
+    "ikebanaBranchFocus": [0.35, 1.1, -0.1]
+  },
+  "assemblyPresets": {
+    "obsidianZenPodiumSetOffset": [-0.85, 0, -0.15]
+  },
+  "cssVariables": {
+    "--cap-obsidian-color": "#08090C",
+    "--cap-obsidian-roughness": "0.14",
+    "--cap-obsidian-metalness": "0.20",
+    "--cap-obsidian-ior": "1.58"
+  },
+  "pbrSlots": [
+    "albedo",
+    "normal",
+    "roughness",
+    "metallic",
+    "emissive",
+    "ao"
+  ],
+  "progressTimeline": {
+    "specularSweepPhase": [0.0, 1.0],
+    "maxSpecularSweepDegreesY": 3.5,
+    "maxOrganicArcDegreesZ": 1.2
+  }
+}

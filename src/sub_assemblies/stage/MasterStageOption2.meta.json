@@ -1,0 +1,74 @@
+{
+  "id": "stage.MasterStageOption2",
+  "immutable": true,
+  "label": "Obsidian Lab & Volumetric Carrot Spot (Option 2)",
+  "dimensions": {
+    "width": 1200,
+    "height": 1200
+  },
+  "camera": {
+    "fov": 34,
+    "near": 0.1,
+    "far": 100,
+    "position": [0, 0.12, 7.85],
+    "lookAt": [0, -0.28, 0]
+  },
+  "backdrop": {
+    "centerHex": "#22252A",
+    "midHex": "#181A1E",
+    "outerHex": "#121316",
+    "gradientCenter": [600, 620],
+    "gradientInnerRadius": 40,
+    "gradientOuterRadius": 860,
+    "glowPodHex": "#F26B1C",
+    "glowPodOpacity": 0.28,
+    "glowPodBlendMode": "screen",
+    "glowPodCenter": [600, 710],
+    "glowPodScale": [1.48, 0.92],
+    "glowPodRadius": 380,
+    "microGrainOpacity": 0.02
+  },
+  "lightingRig": {
+    "ambient": {
+      "color": "#262A32",
+      "intensity": 0.48
+    },
+    "keyDirectional": {
+      "color": "#F4F7FF",
+      "intensity": 1.65,
+      "position": [-3.8, 4.6, 5.2]
+    },
+    "rimDirectional": {
+      "color": "#DCE6FF",
+      "intensity": 0.95,
+      "position": [4.2, 2.8, -3.6]
+    },
+    "carrotSpotPoint": {
+      "color": "#F26B1C",
+      "intensity": 2.8,
+      "distance": 12,
+      "decay": 2,
+      "position": [0.25, -0.25, -1.55]
+    }
+  },
+  "postProcessing": {
+    "toneMapping": "ACESFilmicToneMapping",
+    "toneMappingExposure": 1.04,
+    "bloom": {
+      "threshold": 1.05,
+      "strength": 0.26,
+      "radius": 0.45
+    }
+  },
+  "actorSlots": {
+    "metricCapsule": {
+      "position": [-0.7, -0.46, 0.35],
+      "scale": 0.96
+    },
+    "stageCapsule": {
+      "position": [1.42, -0.32, -0.25],
+      "rotationZ": -0.14,
+      "scale": 0.86
+    }
+  }
+}

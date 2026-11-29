@@ -1,0 +1,41 @@
+{
+  "id": "3d.CircularHaloMirror",
+  "boundingBox": {
+    "x": 3.344,
+    "y": 3.344,
+    "z": 0.044
+  },
+  "pivots": {
+    "base": [0, 0, 0],
+    "center": [0, 1.65, 0]
+  },
+  "sockets": {
+    "mirrorBaseAnchor": [0, 0, 0],
+    "mirrorBackdropCenter": [0, 1.65, 0],
+    "haloTopApex": [0, 3.3, 0]
+  },
+  "assemblyPresets": {
+    "obsidianZenPodiumSetOffset": [0, 0, -0.32]
+  },
+  "cssVariables": {
+    "--cap-mirror-disc": "#181A1F",
+    "--cap-mirror-rim": "#E2E5EA",
+    "--cap-mirror-disc-roughness": "0.06",
+    "--cap-mirror-disc-metalness": "0.96",
+    "--cap-mirror-rim-roughness": "0.10",
+    "--cap-mirror-rim-metalness": "0.98"
+  },
+  "pbrSlots": [
+    "albedo",
+    "normal",
+    "roughness",
+    "metallic",
+    "emissive",
+    "ao"
+  ],
+  "progressTimeline": {
+    "reflectionRevealPhase": [0.0, 1.0],
+    "discEnvIntensityRange": [0.35, 1.45],
+    "rimEnvIntensityRange": [0.55, 1.6]
+  }
+}

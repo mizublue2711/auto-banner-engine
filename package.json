@@ -8,7 +8,15 @@
     "test": "node engine/render.mjs --task tasks/sample_task.json"
   },
   "dependencies": {
-    "playwright": "^1.49.1",
-    "ajv": "^8.12.0"
+    "ajv": "^8.12.0",
+    "playwright": "^1.49.1"
+  },
+  "devDependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2"
   }
 }

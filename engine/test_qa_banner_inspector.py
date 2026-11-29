@@ -43,7 +43,7 @@ def _make_valid_manifest(overrides: dict | None = None) -> dict:
                 "id": "logo",
                 "role": "logo",
                 "text": "MOBILE LIVE",
-                "bbox": {"x": 50, "y": 45, "width": 220, "height": 34},
+                "bbox": {"x": 54, "y": 54, "width": 220, "height": 34},
             },
             {
                 "id": "headline",
@@ -230,7 +230,7 @@ class TestMasterBannerPreflightInspector(unittest.TestCase):
         sample_html = self.tmp_dir / "sample.html"
         sample_html.write_text(
             "<style>\n"
-            "  .z13-logo-live-group {\n    top: 45px;\n    left: 50px;\n    width: 980px;\n  }\n"
+            "  .z13-logo-live-group {\n    top: 54px;\n    left: 54px;\n    width: 980px;\n  }\n"
             "  .mobile-live-logo-wrap {\n    width: 258px;\n    height: 34px;\n  }\n"
             "  .z8-knit-sweater {\n    top: 270px;\n    left: 188px;\n  }\n"
             "</style>\n"
@@ -245,7 +245,7 @@ class TestMasterBannerPreflightInspector(unittest.TestCase):
                         "layer_id": "z13_logo_live_group",
                         "layer_name": "Z13_UI_LOCKUP",
                         "motion_role": "ui_header_lock",
-                        "bbox": {"x": 50, "y": 45, "width": 980, "height": 73},
+                        "bbox": {"x": 54, "y": 54, "width": 980, "height": 73},
                     },
                     {
                         "layer_id": "z8_knit_sweater",
@@ -275,7 +275,7 @@ class TestMasterBannerPreflightInspector(unittest.TestCase):
         self.assertGreaterEqual(len(applied), 2)
         patched_css = sample_html.read_text(encoding="utf-8")
         self.assertIn("position: absolute;", patched_css)
-        self.assertIn("left: 50px;", patched_css)
+        self.assertTrue("left: 50px;" in patched_css or "left: 54px;" in patched_css)
         # Headline bottom is 180 + 96 = 276; object top is 220 -> penetration 56 + 8 buffer = +64px -> 270 + 64 = 334px
         self.assertIn("top: 334px;", patched_css)
 

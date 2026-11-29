@@ -152,5 +152,16 @@
     "btn_live_preview": "11종 실시간 모듈 조합 미리보기",
     "btn_replay": "▶ 레이어 조립 다시보기",
     "modal_ratio_title": "실시간 파라메트릭 조합 // 젝시믹스 11종"
+  },
+  "gsshop": {
+    "hero_badge": "GS SHOP DA 캠페인 · 2026 윈터 에디션",
+    "hero_title": "GS SHOP 모바일라이브 — 겨울 라이브특가",
+    "hero_subtitle": "LIVE 단 60분! 아즈르 블루와 눈꽃 배경 속 선물상자에서 쏟아지는 겨울 필수 아이템과 풍성한 할인 혜택.",
+    "hotspot_stage_title": "오픈 선물상자 & 겨울 제품 입체 연출",
+    "hotspot_stage_desc": "선물상자가 열리며 패딩, 니트, 귤, 화장지가 입체적으로 튀어나오는 다이내믹한 비주얼과 블루 리본 라인.",
+    "hotspot_live_title": "일렉트릭 로즈 (#ED0777) LIVE 뱃지",
+    "hotspot_live_desc": "쿨한 겨울 블루 배경과 강렬한 대비를 이루는 핫핑크 뱃지로 60분 한정 라이브의 긴박감과 클릭 유도 극대화.",
+    "hotspot_cta_title": "모바일 최적화 CTA 버튼",
+    "hotspot_cta_desc": "'라이브 혜택 받고 쇼핑하기 >' 버튼을 모바일 안전 영역 내 정밀 배치하여 편의성 제공."
   }
 }

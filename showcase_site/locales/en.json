@@ -152,5 +152,16 @@
     "btn_live_preview": "LAUNCH LIVE 11-RATIO ASSEMBLY",
     "btn_replay": "▶ REPLAY ASSEMBLY",
     "modal_ratio_title": "LIVE PARAMETRIC ASSEMBLY // XEXYMIX 11 RATIOS"
+  },
+  "gsshop": {
+    "hero_badge": "GS SHOP DA CAMPAIGN · WINTER 2026",
+    "hero_title": "GS SHOP MOBILE LIVE — WINTER SPECIAL PROMOTION",
+    "hero_subtitle": "Exclusive 60-Minute Flash Deals: Winter essentials bursting from an open gift box against an Azure Blue snowfall.",
+    "hotspot_stage_title": "Multi-Layered Winter Giftbox Burst",
+    "hotspot_stage_desc": "Padded jackets, knitwear, seasonal tangerines, and home essentials bursting dynamically from an open gift box.",
+    "hotspot_live_title": "Electric Rose (#ED0777) LIVE Badge",
+    "hotspot_live_desc": "High-contrast neon rose badge commanding urgency against the winter blue background.",
+    "hotspot_cta_title": "High-Conversion Mobile CTA",
+    "hotspot_cta_desc": "'Shop with Live Benefits >' button positioned precisely within safe zones for mobile devices."
   }
 }

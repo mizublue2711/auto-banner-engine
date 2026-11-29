@@ -8,6 +8,7 @@
 
 import { HeroThreeStage } from './hero-three-stage.js';
 import { HotspotOverlayController } from './hotspot-controller.js';
+import { PROJECTS_REGISTRY, DEFAULT_PROJECT_ID, getProjectByHash } from '../data/registry.js';
 
 const SHOWCASE_CONFIG = Object.freeze({
   manifestPath: './showcase_manifest.json',
@@ -1904,6 +1905,148 @@ function initLanguageSwitcher() {
   });
 }
 
+class ChristmasSnowfall {
+  constructor(container) {
+    this.container = container;
+    this.canvas = document.createElement('canvas');
+    this.canvas.className = 'christmas-snow-canvas';
+    this.canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:3;';
+    this.ctx = this.canvas.getContext('2d');
+    this.container.appendChild(this.canvas);
+    this.flakes = [];
+    this.animationId = null;
+    this.resize = this.resize.bind(this);
+    this.render = this.render.bind(this);
+    this.resize();
+    window.addEventListener('resize', this.resize);
+    this.initFlakes();
+    this.render();
+  }
+
+  resize() {
+    this.width = this.canvas.width = this.container.offsetWidth;
+    this.height = this.canvas.height = this.container.offsetHeight;
+  }
+
+  initFlakes() {
+    const count = Math.min(60, Math.floor(this.width * 0.08));
+    this.flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * this.width,
+      y: Math.random() * this.height,
+      radius: Math.random() * 2.5 + 0.8,
+      speedY: Math.random() * 1.2 + 0.6,
+      speedX: (Math.random() - 0.5) * 0.6,
+      opacity: Math.random() * 0.7 + 0.3
+    }));
+  }
+
+  render() {
+    this.ctx.clearRect(0, 0, this.width, this.height);
+    this.ctx.fillStyle = '#FFFFFF';
+    for (const flake of this.flakes) {
+      this.ctx.globalAlpha = flake.opacity;
+      this.ctx.beginPath();
+      this.ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      this.ctx.fill();
+
+      flake.y += flake.speedY;
+      flake.x += flake.speedX;
+
+      if (flake.y > this.height) {
+        flake.y = -5;
+        flake.x = Math.random() * this.width;
+      }
+
+      if (flake.x > this.width) flake.x = 0;
+      if (flake.x < 0) flake.x = this.width;
+    }
+
+    this.animationId = requestAnimationFrame(this.render);
+  }
+
+  destroy() {
+    if (this.animationId) cancelAnimationFrame(this.animationId);
+    window.removeEventListener('resize', this.resize);
+    if (this.canvas && this.canvas.parentNode) {
+      this.canvas.parentNode.removeChild(this.canvas);
+    }
+  }
+}
+
+let activeSnowEffect = null;
+let currentProject = null;
+
+function applyProjectView(projectId) {
+  console.log('[Router] Applying project view:', projectId);
+  const project = PROJECTS_REGISTRY[projectId] || PROJECTS_REGISTRY[DEFAULT_PROJECT_ID];
+
+  if (!project) return;
+
+  currentProject = project;
+
+  // 1. Update Tab Buttons Active Class
+  const tabs = document.querySelectorAll('.project-tab-btn, [data-project]');
+  tabs.forEach(btn => {
+    const pId = btn.getAttribute('data-project') || btn.getAttribute('href')?.replace('#', '');
+    btn.classList.toggle('active', pId === project.id);
+  });
+
+  // 2. Identify the exact Hero mount and backdrop
+  const heroContainer = document.querySelector('#zone-hero') ||
+                        document.querySelector('.hero-cad-viewport');
+
+  if (heroContainer) {
+    if (activeSnowEffect) {
+      activeSnowEffect.destroy();
+      activeSnowEffect = null;
+    }
+    if (project.hero && project.hero.enableSnowEffect) {
+      activeSnowEffect = new ChristmasSnowfall(heroContainer);
+    }
+
+    const heroImg = heroContainer.querySelector('img') ||
+                    document.querySelector('.hero-backdrop-img') ||
+                    document.querySelector('#hero-main-img');
+    if (heroImg && project.hero && project.hero.backdropImage) {
+      heroImg.src = project.hero.backdropImage;
+    }
+  }
+
+  // 3. Render Banner Cards in the exact Keepsake grid
+  const cardsContainer = document.querySelector('#zone-xexymix .keepsake-container');
+
+  if (cardsContainer && project.placements) {
+    cardsContainer.innerHTML = '';
+    project.placements.forEach(placement => {
+      const card = document.createElement('div');
+      card.className = 'keepsake-card';
+      card.innerHTML = `
+        <div class="card-inner">
+          <div class="card-header">
+            <h4>${placement.label}</h4>
+            <span>${placement.width}x${placement.height} (${placement.aspectRatio})</span>
+          </div>
+          <div class="card-media">
+            <img src="${placement.staticUrl}" alt="${placement.label}" loading="lazy" style="max-width:100%;height:auto;border-radius:8px;" />
+          </div>
+        </div>
+      `;
+      cardsContainer.appendChild(card);
+    });
+  }
+}
+
+function handleHashChange() {
+  const hash = window.location.hash || `#${DEFAULT_PROJECT_ID}`;
+  const project = getProjectByHash(hash);
+  applyProjectView(project.id);
+}
+
+// Attach listeners
+window.addEventListener('hashchange', handleHashChange);
+window.addEventListener('DOMContentLoaded', handleHashChange);
+handleHashChange();
+
 /**
  * Bootstrap Showcase Pipeline
  */
@@ -1914,6 +2057,7 @@ async function bootstrapShowcaseApp() {
   ensureDeepZoomModal(manifest);
   initLanguageSwitcher();
   await applyI18n(AppState.lang, false);
+  handleHashChange();
 }
 
 if (typeof document !== 'undefined') {

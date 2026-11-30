@@ -72,7 +72,8 @@
     "status_passed": "PASSED",
     "watermark_compliant": "NONE (CLEAN)",
     "footer_verified": "READY",
-    "btn_download_zip": "DOWNLOAD ALL 11 SIZES (.ZIP)"
+    "btn_download_zip": "DOWNLOAD ALL 11 SIZES (.ZIP)",
+    "btn_download_psd": "Download PSD"
   },
   "task2_meritz": {
     "title": "WORKFLOW B // MERITZ CREATIVE CONCEPTS",
@@ -154,6 +155,11 @@
     "modal_ratio_title": "LIVE PARAMETRIC ASSEMBLY // XEXYMIX 11 RATIOS"
   },
   "gsshop": {
+    "ticker_announcement": ">_ GS SHOP Mobile Live — Winter Promotion 2026 Suite Ready",
+    "pill_workflow_a": "WORKFLOW A: 1:1 MASTER LIVE",
+    "pill_workflow_b": "WORKFLOW B: 4 DA PLACEMENTS",
+    "pill_qa_status": "100% BRAND IDENTITY SAFE",
+    "hero_eyebrow": "SHOWCASE STAGE // WORKFLOW A // 1:1 MASTER WINTER BURST",
     "hero_badge": "GS SHOP DA CAMPAIGN · WINTER 2026",
     "hero_title": "GS SHOP MOBILE LIVE — WINTER SPECIAL PROMOTION",
     "hero_subtitle": "Exclusive 60-Minute Flash Deals: Winter essentials bursting from an open gift box against an Azure Blue snowfall.",
@@ -162,9 +168,22 @@
     "hotspot_live_title": "Electric Rose (#ED0777) LIVE Badge",
     "hotspot_live_desc": "High-contrast neon rose badge commanding urgency against the winter blue background.",
     "hotspot_cta_title": "High-Conversion Mobile CTA",
-    "hotspot_cta_desc": "'Shop with Live Benefits >' button positioned precisely within safe zones for mobile devices."
+    "hotspot_cta_desc": "'Shop with Live Benefits >' button positioned precisely within safe zones for mobile devices.",
+    "workflow_b_title": "WORKFLOW B // GS SHOP ADAPTIVE MULTI-SIZE BANNER SUITE",
+    "workflow_b_desc": "Derived from the 1:1 Master artwork, dynamically adapted into 4 standard display ratios while safeguarding product integrity and mobile safe zones.",
+    "bullet_layout": "Smart responsive layout adaptation (1:1, 2:1, 6:5, 8:15)",
+    "bullet_product_integrity": "100% Unobscured floating product & giftbox visibility",
+    "bullet_brand_safety": "Strict Brandbook Compliance: Azure Blue & Electric Rose accents",
+    "bullet_psd_deliverables": "Production-ready deliverables with full layered high-res PSDs",
+    "folder_cover_title": "GS SHOP 4-Size Display Banner Suite",
+    "folder_cover_cta": "[ CLICK TO EXPAND ALL 4 SIZES ]"
   },
   "cosrx": {
+    "ticker_announcement": ">_ COSRX × ULTA Beauty — Early Black Friday Zero-Gravity Suite Ready",
+    "pill_workflow_a": "WORKFLOW A: 1:1 MASTER CHROME",
+    "pill_workflow_b": "WORKFLOW B: 4 GLOBAL PLACEMENTS",
+    "pill_qa_status": "100% BRAND IDENTITY SAFE",
+    "hero_eyebrow": "SHOWCASE STAGE // WORKFLOW A // 1:1 MASTER LIQUID CHROME",
     "hero_badge": "US BLACK FRIDAY CAMPAIGN · COSRX × ULTA BEAUTY",
     "hero_title": "COSRX × ULTA — EARLY BLACK FRIDAY ZERO-GRAVITY",
     "hero_subtitle": "3D Liquid Chrome typography paired with a zero-gravity cosmetic burst emerging from the signature ULTA Carrot Orange bag (#F26B1C).",
@@ -173,6 +192,14 @@
     "hotspot_headline_title": "3D Liquid Chrome Headline & Early Access Ribbon",
     "hotspot_headline_desc": "Sculpted futuristic chrome 'BLACK FRIDAY' typography with a fluid metallic silk ribbon for high-end luxury appeal.",
     "hotspot_cta_title": "Up To 30% Off Mesh & Shop Now CTA Dock",
-    "hotspot_cta_desc": "High-contrast neon orange 'UP TO 30% OFF' dimensional mesh and ergonomic capsule 'SHOP NOW >' conversion button."
+    "hotspot_cta_desc": "High-contrast neon orange 'UP TO 30% OFF' dimensional mesh and ergonomic capsule 'SHOP NOW >' conversion button.",
+    "workflow_b_title": "WORKFLOW B // COSRX × ULTA GLOBAL DISPLAY BANNER SUITE",
+    "workflow_b_desc": "Multi-ratio adaptation into 4 US digital advertising standards (Meta Story, Google Demand Gen, Criteo Vertical) preserving 3D sandwich depth.",
+    "bullet_layout": "Sandwich depth multi-ratio responsive scaling (1:1, 9:16, 1.91:1, 2:3)",
+    "bullet_product_integrity": "Zero-gravity preservation: Products float naturally without edge clipping",
+    "bullet_brand_safety": "Authentic ULTA Carrot Orange (#F26B1C) & Obsidian Canvas standards",
+    "bullet_psd_deliverables": "Complete layered high-res PSD package ready for global media buys",
+    "folder_cover_title": "COSRX × ULTA 4-Size Display Banner Suite",
+    "folder_cover_cta": "[ CLICK TO EXPAND ALL 4 SIZES ]"
   }
 }

@@ -8,18 +8,34 @@ export const cosrxProject = {
   brandName: "COSRX × ULTA Beauty",
   campaignTitle: "Early Black Friday — Zero-Gravity Floating Beauty",
   category: "Derm-Skincare & Prestige Retail",
+  headerTelemetry: {
+    tickerKey: "cosrx.ticker_announcement",
+    pills: [
+      { id: "pill-a", key: "cosrx.pill_workflow_a" },
+      { id: "pill-b", key: "cosrx.pill_workflow_b" },
+      { id: "pill-qa", key: "cosrx.pill_qa_status" }
+    ]
+  },
   theme: {
     primaryColor: "#F26B1C",      // ULTA Carrot Orange
     accentColor: "#E2E8F0",       // Liquid Chrome / Silver
     surface: "#121316",          // Obsidian Black Canvas
     textWhite: "#FFFFFF",
-    darkText: "#161616"
+    darkText: "#161616",
+    paletteSwatches: [
+      { name: "ULTA Carrot Orange", hex: "#F26B1C" },
+      { name: "Liquid Chrome Silver", hex: "#E2E8F0" },
+      { name: "Obsidian Canvas", hex: "#121316" },
+      { name: "Pure White", hex: "#FFFFFF" }
+    ]
   },
   hero: {
+    eyebrowKey: "cosrx.hero_eyebrow",
     titleKey: "cosrx.hero_title",
     subtitleKey: "cosrx.hero_subtitle",
     backdropImage: "./assets/deliverables/cosrx/cosrx_master_1200x1200.png",
     enableSnowEffect: false,
+    enableThreeJs: false,
     hotspots: [
       {
         id: "pin-product-burst",
@@ -40,6 +56,22 @@ export const cosrxProject = {
         descKey: "cosrx.hotspot_cta_desc"
       }
     ]
+  },
+  workflowBKeepsake: {
+    sectionTitleKey: "cosrx.workflow_b_title",
+    sectionDescKey: "cosrx.workflow_b_desc",
+    sourceFileBadge: "FILE GỐC: COSRX_BLACKFRIDAY_MASTER_1200x1200.PSD",
+    featureBullets: [
+      "cosrx.bullet_layout",
+      "cosrx.bullet_product_integrity",
+      "cosrx.bullet_brand_safety",
+      "cosrx.bullet_psd_deliverables"
+    ],
+    folderCover: {
+      badge: "COSRX × ULTA // 4 PLACEMENTS",
+      titleKey: "cosrx.folder_cover_title",
+      ctaKey: "cosrx.folder_cover_cta"
+    }
   },
   placements: [
     {
@@ -79,6 +111,12 @@ export const cosrxProject = {
       psdUrl: "./assets/deliverables/cosrx/cosrx_criteo_800x1200.psd"
     }
   ],
+  downloads: {
+    packageZipUrl: "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/TASK_COSRX.zip",
+    packageZipName: "TASK_COSRX.zip",
+    packageSize: "8-Group Master PSD & 4-Size Suite",
+    masterPsdUrl: "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/TASK_COSRX.zip"
+  },
   telemetry: {
     totalPlacements: 4,
     psdIncluded: true,

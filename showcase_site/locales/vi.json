@@ -72,7 +72,8 @@
     "status_passed": "ĐẠT CHUẨN",
     "watermark_compliant": "KHÔNG CÓ (SẠCH)",
     "footer_verified": "SẴN SÀNG",
-    "btn_download_zip": "TẢI TRỌN BỘ 11 KÍCH THƯỚC (.ZIP)"
+    "btn_download_zip": "TẢI TRỌN BỘ 11 KÍCH THƯỚC (.ZIP)",
+    "btn_download_psd": "Tải file thiết kế"
   },
   "task2_meritz": {
     "title": "QUY TRÌNH B // PHƯƠNG ÁN SÁNG TẠO MERITZ",
@@ -154,6 +155,11 @@
     "modal_ratio_title": "BUỒNG LẮP RÁP TRỰC TIẾP // 11 TỶ LỆ XEXYMIX"
   },
   "gsshop": {
+    "ticker_announcement": ">_ GS SHOP Mobile Live — Đại Tiệc Ưu Đãi Mùa Đông 2026",
+    "pill_workflow_a": "QUY TRÌNH A: MASTER 1:1 LIVE",
+    "pill_workflow_b": "QUY TRÌNH B: 4 KÍCH THƯỚC DA",
+    "pill_qa_status": "100% BRAND IDENTITY SAFE",
+    "hero_eyebrow": "SÂN KHẤU HERO // WORKFLOW A // MASTER 1:1 MÙA ĐÔNG",
     "hero_badge": "CHIẾN DỊCH GS SHOP DA · MÙA ĐÔNG 2026",
     "hero_title": "GS SHOP MOBILE LIVE — ĐẠI TIỆC ƯU ĐÃI MÙA ĐÔNG",
     "hero_subtitle": "Chỉ 60 phút chốt giá độc quyền: Sản phẩm mùa đông bung tràn hộp quà với sắc xanh Azure Blue và hiệu ứng tuyết rơi điện ảnh.",
@@ -162,9 +168,22 @@
     "hotspot_live_title": "Huy Hiệu LIVE Electric Rose (#ED0777)",
     "hotspot_live_desc": "Điểm nhấn màu hồng hoa hồng phát sáng nổi bật trên nền xanh tuyết phủ, tạo cảm giác thôi thúc chốt đơn.",
     "hotspot_cta_title": "Nút Kêu Gọi Hành Động Nổi Bật",
-    "hotspot_cta_desc": "Thanh điều hướng tương tác 'Nhận ưu đãi Live & Mua sắm ngay >' được căn chỉnh chuẩn tỷ lệ an toàn trên di động."
+    "hotspot_cta_desc": "Thanh điều hướng tương tác 'Nhận ưu đãi Live & Mua sắm ngay >' được căn chỉnh chuẩn tỷ lệ an toàn trên di động.",
+    "workflow_b_title": "QUY TRÌNH B // BỘ BANNER QUẢNG CÁO ĐA KÍCH THƯỚC GS SHOP",
+    "workflow_b_desc": "Từ thiết kế Master 1:1 nguyên bản, tự động mở rộng bố cục thành 4 tỷ lệ chuẩn hiển thị số mà không cắt cụt sản phẩm hay vỡ khung an toàn.",
+    "bullet_layout": "Bố cục co giãn thông minh theo từng tỷ lệ (1:1, 2:1, 6:5, 8:15)",
+    "bullet_product_integrity": "Giữ trọn vẹn cụm sản phẩm quà tặng không bị che khuất",
+    "bullet_brand_safety": "Màu sắc nhận diện thương hiệu tuyệt đối: Azure Blue & Electric Rose",
+    "bullet_psd_deliverables": "Bộ tệp sẵn sàng xuất xưởng kèm file PSD nhiều lớp phân giải cao",
+    "folder_cover_title": "Bộ Sưu Tập 4 Kích Thước Banner GS SHOP",
+    "folder_cover_cta": "[ NHẤN ĐỂ XEM ĐỦ 4 KÍCH THƯỚC ]"
   },
   "cosrx": {
+    "ticker_announcement": ">_ COSRX × ULTA Beauty — Early Black Friday Zero-Gravity Suite",
+    "pill_workflow_a": "QUY TRÌNH A: MASTER 1:1 CHROME",
+    "pill_workflow_b": "QUY TRÌNH B: 4 KÍCH THƯỚC QUỐC TẾ",
+    "pill_qa_status": "100% BRAND IDENTITY SAFE",
+    "hero_eyebrow": "SÂN KHẤU HERO // WORKFLOW A // MASTER 1:1 LIQUID CHROME",
     "hero_badge": "CHIẾN DỊCH BLACK FRIDAY MỸ · COSRX × ULTA BEAUTY",
     "hero_title": "COSRX × ULTA — EARLY BLACK FRIDAY ZERO-GRAVITY",
     "hero_subtitle": "Chữ 3D Liquid Chrome kim loại lỏng kết hợp 5 sản phẩm mỹ phẩm dưỡng da bay không trọng lực bung trào từ túi quà cam ULTA (#F26B1C).",
@@ -173,6 +192,14 @@
     "hotspot_headline_title": "Tiêu Đề 3D Liquid Chrome & Nơ Bạc Early Access",
     "hotspot_headline_desc": "Khối chữ BLACK FRIDAY kim loại lỏng phản chiếu ánh sáng vị lai, kết hợp dải lụa bạc uốn lượn mang lại thị giác cao cấp.",
     "hotspot_cta_title": "Huy Hiệu Giảm Giá 30% & Nút Chuyển Đổi Shop Now",
-    "hotspot_cta_desc": "Huy hiệu 3D 'UP TO 30% OFF' ánh cam neon và thanh điều hướng capsule 'SHOP NOW >' tối ưu hóa tỷ lệ chuyển đổi."
+    "hotspot_cta_desc": "Huy hiệu 3D 'UP TO 30% OFF' ánh cam neon và thanh điều hướng capsule 'SHOP NOW >' tối ưu hóa tỷ lệ chuyển đổi.",
+    "workflow_b_title": "QUY TRÌNH B // BỘ BANNER QUẢNG CÁO QUỐC TẾ COSRX × ULTA",
+    "workflow_b_desc": "Chuyển đổi thiết kế Master 1:1 sang trọn bộ 4 kích thước quảng cáo chuẩn US (Meta Story, Google Demand Gen, Criteo Vertical) giữ nguyên chiều sâu 3D.",
+    "bullet_layout": "Bố cục sandwich depth thích ứng linh hoạt đa tỷ lệ (1:1, 9:16, 1.91:1, 2:3)",
+    "bullet_product_integrity": "Độ sâu không trọng lực: Sản phẩm lơ lửng nguyên vẹn không bị cắt viền",
+    "bullet_brand_safety": "Chuẩn mực thương hiệu ULTA Carrot Orange (#F26B1C) & Obsidian Canvas",
+    "bullet_psd_deliverables": "Đóng gói đủ 4 file PSD phân tầng hoàn chỉnh sẵn sàng cho media buy",
+    "folder_cover_title": "Bộ Sưu Tập 4 Kích Thước Banner COSRX × ULTA",
+    "folder_cover_cta": "[ NHẤN ĐỂ XEM ĐỦ 4 KÍCH THƯỚC ]"
   }
 }

@@ -21,7 +21,8 @@
       label_watermark: 'AI WATERMARK',
       status_passed: 'PASSED',
       watermark_compliant: 'NONE (CLEAN)',
-      footer_verified: 'READY'
+      footer_verified: 'READY',
+      btn_download_psd: 'Download PSD'
     },
     ko: {
       folder_title: '11종 광고 배너 컬렉션',
@@ -36,7 +37,8 @@
       label_watermark: 'AI 워터마크',
       status_passed: '통과',
       watermark_compliant: '없음 (정상)',
-      footer_verified: '검수 완료'
+      footer_verified: '검수 완료',
+      btn_download_psd: 'PSD 다운로드'
     },
     vi: {
       folder_title: 'Bộ Sưu Tập 11 Kích Thước Banner',
@@ -51,7 +53,8 @@
       label_watermark: 'WATERMARK AI',
       status_passed: 'ĐẠT CHUẨN',
       watermark_compliant: 'KHÔNG CÓ (SẠCH)',
-      footer_verified: 'SẴN SÀNG'
+      footer_verified: 'SẴN SÀNG',
+      btn_download_psd: 'Tải file thiết kế'
     }
   });
 
@@ -109,6 +112,7 @@
       this.config = {
         containerSelector: config.containerSelector || '#zone-xexymix .keepsake-container',
         items: Array.isArray(config.items) ? config.items : [],
+        downloads: config.downloads || null,
         tabLabel: config.tabLabel || 'ARCHIVE // XEXYMIX_11_RATIOS',
         resolveAssetPath:
           typeof config.resolveAssetPath === 'function'
@@ -161,6 +165,16 @@
           const ratio = escapeHtml(item.ratio || '—');
           const resolution = escapeHtml(formatResolution(item.resolution));
           const fileWeight = escapeHtml(item.fileWeight || '<800KB');
+          const cardPsdUrl =
+            (this.config.downloads && this.config.downloads.packageZipUrl) ||
+            item.downloadUrl ||
+            item.psdUrl ||
+            item.download ||
+            '';
+          const cardPsdName =
+            (this.config.downloads && this.config.downloads.packageZipName) ||
+            item.downloadName ||
+            (cardPsdUrl ? cardPsdUrl.split('/').pop() : 'deliverables.zip');
 
           /* Subtle top-5 peek fan offsets when hovering the collapsed folder */
           const peekSpread = idx < 5 ? (idx - 2) : 0;
@@ -221,8 +235,23 @@
                   </ul>
 
                   <div class="keepsake-back-footer">
-                    <span>sRGB // QA</span>
                     <span class="keepsake-verified-pill" data-i18n="keepsake.footer_verified">${escapeHtml(this.t('footer_verified'))}</span>
+                    ${
+                      cardPsdUrl
+                        ? `<a
+                            href="${escapeHtml(cardPsdUrl)}"
+                            download="${escapeHtml(cardPsdName)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="keepsake-card-download-btn btn-card-download"
+                            data-card-download
+                            aria-label="Download PSD"
+                          >
+                            <span data-i18n="keepsake.btn_download_psd">${escapeHtml(this.t('btn_download_psd'))}</span>
+                            <span aria-hidden="true">&darr;</span>
+                          </a>`
+                        : `<span>sRGB // QA</span>`
+                    }
                   </div>
                 </div>
               </div>
@@ -291,6 +320,16 @@
       /* Support touch tap & keyboard Enter/Space flip on cards when expanded */
       this.cardSlots.forEach((slot) => {
         slot.addEventListener('click', (event) => {
+          if (
+            event.target.closest('[data-card-download]') ||
+            event.target.closest('.btn-card-download') ||
+            event.target.closest('.keepsake-card-download-btn') ||
+            event.target.closest('a')
+          ) {
+            // Allow native download link click, do not prevent or toggle flip
+            event.stopPropagation();
+            return;
+          }
           if (!this.isExpanded) return;
           event.stopPropagation();
           const isCoarse =

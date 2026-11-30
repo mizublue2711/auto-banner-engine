@@ -87,7 +87,8 @@
     "status_passed": "PASSED",
     "watermark_compliant": "NONE (CLEAN)",
     "footer_verified": "READY",
-    "btn_download_zip": "DOWNLOAD ALL 11 SIZES (.ZIP)"
+    "btn_download_zip": "DOWNLOAD ALL 11 SIZES (.ZIP)",
+    "btn_download_psd": "Download PSD"
   },
   "task2_meritz": {
     "title": "WORKFLOW B // MERITZ CREATIVE CONCEPTS",
@@ -243,7 +244,8 @@
     "status_passed": "통과",
     "watermark_compliant": "없음 (정상)",
     "footer_verified": "검수 완료",
-    "btn_download_zip": "11종 전체 배너 다운로드 (.ZIP)"
+    "btn_download_zip": "11종 전체 배너 다운로드 (.ZIP)",
+    "btn_download_psd": "PSD 다운로드"
   },
   "task2_meritz": {
     "title": "워크플로우 B // 메리츠 크리에이티브 시안",
@@ -399,7 +401,8 @@
     "status_passed": "ĐẠT CHUẨN",
     "watermark_compliant": "KHÔNG CÓ (SẠCH)",
     "footer_verified": "SẴN SÀNG",
-    "btn_download_zip": "TẢI TRỌN BỘ 11 KÍCH THƯỚC (.ZIP)"
+    "btn_download_zip": "TẢI TRỌN BỘ 11 KÍCH THƯỚC (.ZIP)",
+    "btn_download_psd": "Tải file thiết kế"
   },
   "task2_meritz": {
     "title": "QUY TRÌNH B // PHƯƠNG ÁN SÁNG TẠO MERITZ",

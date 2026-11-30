@@ -28,6 +28,8 @@ auto-banner-engine/
     ├── resize_qa_matrix.json
     ├── task1_size_guide_matrix.json
     ├── schemas/
+  ├── .continue/
+    ├── agents/
   ├── projects/
     ├── landing_page_cosrx_ulta/
       ├── public/
@@ -88,15 +90,22 @@ auto-banner-engine/
       ├── deliverables/
         ├── cosrx/
           ├── cosrx_criteo_800x1200.png
+          ├── cosrx_criteo_800x1200.psd
           ├── cosrx_demandgen_1200x628.png
+          ├── cosrx_demandgen_1200x628.psd
           ├── cosrx_master_1200x1200.png
+          ├── cosrx_master_1200x1200.psd
           ├── cosrx_meta_1080x1920.png
+          ├── cosrx_meta_1080x1920.psd
+          ├── layers/
         ├── gsshop/
           ├── gsshop_1200x600.png
           ├── gsshop_300x250.png
           ├── gsshop_800x1500.png
           ├── gsshop_master_1080x1080.png
+          ├── layers/
       ├── cutouts/
+        ├── corsx/
         ├── gsshop/
           ├── snow_tier_1_back_blur.png
           ├── snow_tier_2_box_bed.png
@@ -121,6 +130,7 @@ auto-banner-engine/
           ├── promo_master.png
   ├── scripts/
     ├── auto_vision_preflight.mjs
+    ├── export_showcase_layers.py
     ├── generate_repo_tree.py
     ├── test_metric_optics.mjs
   ├── templates/

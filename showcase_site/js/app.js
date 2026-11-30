@@ -259,6 +259,28 @@ const MERITZ_CUTOUT_ASSETS = Object.freeze({
   iconHoney: './assets/cutouts/meritz/icon_honey_sidejob.png'
 });
 
+const BRAND_ASSEMBLY_LAYERS = {
+  gsshop: [
+    { id: 'backdrop', file: './assets/deliverables/gsshop/layers/01_backdrop_azure.png', animClass: 'layer-backdrop', z: 1 },
+    { id: 'giftbox_base', file: './assets/deliverables/gsshop/layers/02_giftbox_base.png', animClass: 'layer-giftbox', z: 2 },
+    { id: 'products', file: './assets/deliverables/gsshop/layers/03_products_burst.png', animClass: 'layer-product-cutout', z: 3 },
+    { id: 'lid_ribbon', file: './assets/deliverables/gsshop/layers/04_giftbox_lid_ribbon.png', animClass: 'layer-ribbon', z: 4 },
+    { id: 'live_badge', file: './assets/deliverables/gsshop/layers/05_live_badge.png', animClass: 'layer-promo-badge', z: 5 },
+    { id: 'headline', file: './assets/deliverables/gsshop/layers/06_headline_copy.png', animClass: 'layer-typography-group', z: 6 },
+    { id: 'cta_dock', file: './assets/deliverables/gsshop/layers/07_cta_dock.png', animClass: 'layer-cta-dock', z: 7 }
+  ],
+  cosrx: [
+    { id: 'backdrop', file: './assets/deliverables/cosrx/layers/01_backdrop_obsidian.png', animClass: 'layer-backdrop', z: 1 },
+    { id: 'ulta_bag_back', file: './assets/deliverables/cosrx/layers/02a_ulta_bag_back.png', animClass: 'layer-bag-back', z: 2 },
+    { id: 'products_floating', file: './assets/deliverables/cosrx/layers/03_products_floating.png', animClass: 'layer-product-cutout', z: 3 },
+    { id: 'ulta_bag_front', file: './assets/deliverables/cosrx/layers/02b_ulta_bag_front.png', animClass: 'layer-bag-front', z: 4 },
+    { id: 'liquid_chrome_headline', file: './assets/deliverables/cosrx/layers/04_liquid_chrome_headline.png', animClass: 'layer-typography-group', z: 5 },
+    { id: 'silver_ribbon', file: './assets/deliverables/cosrx/layers/05_silver_ribbon.png', animClass: 'layer-ribbon', z: 6 },
+    { id: 'cta_dock', file: './assets/deliverables/cosrx/layers/07_cta_dock.png', animClass: 'layer-cta-dock', z: 7 },
+    { id: 'discount_badge', file: './assets/deliverables/cosrx/layers/06_discount_badge.png', animClass: 'layer-promo-badge', z: 8 }
+  ]
+};
+
 /**
  * Safeguard 4: Asset Preload & Pop-In Prevention
  * Pre-decodes cutout PNGs before spring animations begin so zero blank frames slide in.
@@ -533,6 +555,23 @@ function buildMeritzLayersMarkup(scene) {
   `;
 }
 
+function buildProjectLayersMarkup(projectId) {
+  const layers = BRAND_ASSEMBLY_LAYERS[projectId];
+  if (!layers) return '';
+
+  return [...layers]
+    .sort((first, second) => first.z - second.z)
+    .map(
+      (layer) => `
+        <img src="${layer.file}"
+             alt="${layer.id}"
+             class="assembly-layer ${layer.animClass}"
+             style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;z-index:${layer.z};pointer-events:none;opacity:0;" />
+      `
+    )
+    .join('');
+}
+
 /**
  * STEP 20 (PHASE 2): Hardened Multi-Layer Remotion-Style Motion Assembly Trigger
  * Enforces all 4 mandatory safeguards:
@@ -559,19 +598,30 @@ function triggerLiveAssembly(stageCanvas, config = {}) {
   /* Safeguard 1: Clean teardown of prior layers, timers, and animations */
   const runToken = teardownAssemblyStage(stageCanvas);
 
-  const brand = opts.brand || 'xexymix';
+  const brand = opts.brand || (currentProject && currentProject.id) || 'xexymix';
+  const hasProjectLayers = Object.prototype.hasOwnProperty.call(BRAND_ASSEMBLY_LAYERS, brand);
   const scene =
     brand === 'meritz'
       ? resolveMeritzSceneConfig(opts.optionId || 'opt2_monumental')
-      : resolveXexymixSceneConfig(opts.placement || { id: '01', resolution: '1440x2560' });
+      : hasProjectLayers
+        ? {
+            sceneKey: `${brand}-master`,
+            layoutMode: 'square',
+            ratioFloat: 1,
+            preloadUrls: BRAND_ASSEMBLY_LAYERS[brand].map((layer) => resolveAssetPath(layer.file))
+          }
+        : resolveXexymixSceneConfig(opts.placement || { id: '01', resolution: '1440x2560' });
 
   stageCanvas.style.setProperty('--stage-ratio', String(Number(scene.ratioFloat.toFixed(4))));
   stageCanvas.setAttribute('data-layout-mode', scene.layoutMode);
   stageCanvas.setAttribute('data-scene-key', scene.sceneKey);
   stageCanvas.classList.add('is-preloading');
 
-  stageCanvas.innerHTML =
-    brand === 'meritz' ? buildMeritzLayersMarkup(scene) : buildXexymixLayersMarkup(scene);
+  stageCanvas.innerHTML = hasProjectLayers
+    ? buildProjectLayersMarkup(brand)
+    : brand === 'meritz'
+      ? buildMeritzLayersMarkup(scene)
+      : buildXexymixLayersMarkup(scene);
 
   const initialDelayMs =
     typeof opts.initialDelayMs === 'number' && opts.initialDelayMs > 0 ? opts.initialDelayMs : 0;
@@ -602,6 +652,33 @@ function triggerLiveAssembly(stageCanvas, config = {}) {
         void stageCanvas.offsetWidth;
         timerBag.rafId = window.requestAnimationFrame(() => {
           if (assemblyRunTokens.get(stageCanvas) !== runToken || !stageCanvas.isConnected) {
+            return;
+          }
+          if (hasProjectLayers) {
+            const projectLayers = Array.from(stageCanvas.querySelectorAll('.assembly-layer'));
+            projectLayers.forEach((layer, index) => {
+              if (prefersReducedMotion || typeof layer.animate !== 'function') {
+                layer.style.opacity = '1';
+                return;
+              }
+              layer.animate(
+                [
+                  { opacity: 0, transform: 'translateY(3%) scale(0.98)' },
+                  { opacity: 1, transform: 'translateY(0) scale(1)' }
+                ],
+                {
+                  duration: 680,
+                  delay: index * 190,
+                  easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                  fill: 'forwards'
+                }
+              );
+            });
+            timerBag.completeTimerId = window.setTimeout(() => {
+              if (assemblyRunTokens.get(stageCanvas) !== runToken) return;
+              stageCanvas.classList.add('is-assembled');
+              assemblyTimers.delete(stageCanvas);
+            }, settleMs);
             return;
           }
           stageCanvas.classList.add('is-assembling');
@@ -895,6 +972,17 @@ function renderZoneXexymix(manifest, locale) {
   const keepsakeContainer = mount.querySelector('.keepsake-container');
   if (keepsakeContainer && !AppState.keepsakeFolderClickHandlerBound) {
     keepsakeContainer.addEventListener('click', (event) => {
+      // Allow download button / link clicks through directly without opening preview modal
+      if (
+        event.target.closest('[data-card-download]') ||
+        event.target.closest('.btn-card-download') ||
+        event.target.closest('.keepsake-card-download-btn') ||
+        event.target.closest('a[download]')
+      ) {
+        event.stopPropagation();
+        return;
+      }
+
       const isCoarse =
         typeof window !== 'undefined' &&
         window.matchMedia &&
@@ -905,10 +993,24 @@ function renderZoneXexymix(manifest, locale) {
       const slot = event.target.closest('.keepsake-card-slot');
       if (!slot) return;
       const placementId = slot.getAttribute('data-placement-id');
-      if (placementId && placements.some((placement) => String(placement.id) === placementId)) {
+      const activeProject = currentProject || PROJECTS_REGISTRY.xexymix;
+      if (activeProject.id === 'meritz') {
+        openRatioPreviewModal(manifest, placementId);
+        return;
+      }
+      const activePlacements =
+        activeProject.id === 'xexymix'
+          ? placements
+          : Array.isArray(activeProject.placements)
+            ? activeProject.placements
+            : [];
+      if (
+        placementId &&
+        activePlacements.some((placement) => String(placement.id) === placementId)
+      ) {
         openRatioPreviewModal(manifest, placementId);
       }
-    });
+    }, true);
     AppState.keepsakeFolderClickHandlerBound = true;
   }
 
@@ -1285,11 +1387,156 @@ function openDeepZoomModal(manifest, optionId) {
   }
 }
 
+function openProjectLayersModal(project, placementId) {
+  const modal = document.getElementById('meritz-deep-zoom-modal');
+  const placements = Array.isArray(project.placements) ? project.placements : [];
+  if (!modal || !placements.length) return;
+
+  let activePlacement =
+    placements.find((placement) => String(placement.id) === String(placementId)) || placements[0];
+  const locale = AppState.locale;
+  const replayLabel = t(locale, 'assembly.btn_replay', '▶ REPLAY ASSEMBLY');
+  const sectionTitleKey =
+    project.workflowBKeepsake &&
+    project.workflowBKeepsake.folderCover &&
+    project.workflowBKeepsake.folderCover.titleKey;
+  const sectionTitle = t(
+    locale,
+    sectionTitleKey,
+    project.campaignTitle || project.brandName || project.id
+  );
+  const sectionDescKey = project.workflowBKeepsake && project.workflowBKeepsake.sectionDescKey;
+  const sectionDesc = t(locale, sectionDescKey, project.category || '');
+  const placementRatio = (placement) => placement.aspectRatio || placement.ratio || '';
+  const placementResolution = (placement) =>
+    placement.width && placement.height
+      ? `${placement.width}x${placement.height}`
+      : placement.resolution || '';
+
+  modal.innerHTML = `
+    <div class="cyber-modal-dialog">
+      <div class="cyber-modal-header">
+        <span id="project-assembly-title">${project.brandName || project.id} // ${project.campaignTitle || ''}</span>
+        <div class="modal-header-actions">
+          <button type="button" id="replay-assembly-btn" class="replay-assembly-btn">
+            <span data-i18n="assembly.btn_replay">${replayLabel}</span>
+          </button>
+          <button type="button" class="cyber-btn" data-close-zoom="true">
+            <span>[ ESC // CLOSE ]</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-ratio-strip" role="tablist" aria-label="Select banner placement">
+        ${placements
+          .map(
+            (placement) => `
+          <button
+            type="button"
+            class="modal-ratio-pill ${placement.id === activePlacement.id ? 'is-active' : ''}"
+            data-select-project-placement="${placement.id}"
+            role="tab"
+            aria-selected="${String(placement.id === activePlacement.id)}"
+          >
+            <span>${placement.label || placement.name || placement.id}</span>
+            <span>${placementRatio(placement)}</span>
+          </button>`
+          )
+          .join('')}
+      </div>
+
+      <div class="cyber-modal-body">
+        <div id="deep-zoom-stage" class="deep-zoom-stage has-assembly-canvas">
+          <div id="assembly-stage-canvas" class="assembly-stage-canvas"></div>
+        </div>
+
+        <div class="deep-zoom-sidebar">
+          <div>
+            <span class="zone-eyebrow" id="project-placement-resolution">${placementResolution(activePlacement)}</span>
+            <h3 class="zone-title" id="project-placement-title" style="font-size:22px;margin-bottom:10px;">${activePlacement.label || activePlacement.name || activePlacement.id}</h3>
+            <p class="meritz-art-direction">${sectionDesc}</p>
+          </div>
+          <div>
+            <h3 class="zone-title" id="project-placement-suite-title" style="font-size:18px;">${sectionTitle}</h3>
+          </div>
+          ${
+            project.downloads && project.downloads.packageZipUrl
+              ? `<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+                  <a
+                    id="download-suite-btn"
+                    href="${project.downloads.packageZipUrl}"
+                    download="${project.downloads.packageZipName || 'deliverables.zip'}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cyber-btn emerald-toggle is-active btn-download-full-pack folder-download-btn"
+                  >
+                    <span>${AppState.lang === 'vi' ? 'TẢI FILE THIẾT KẾ (.ZIP)' : AppState.lang === 'ko' ? '전체 PSD 패키지 다운로드 (.ZIP)' : 'DOWNLOAD FULL PSD SUITE (.ZIP)'}</span>
+                  </a>
+                </div>`
+              : ''
+          }
+        </div>
+      </div>
+    </div>
+  `;
+
+  modal.classList.add('is-open');
+  const canvasEl = modal.querySelector('#assembly-stage-canvas');
+  const replayBtn = modal.querySelector('#replay-assembly-btn');
+  const placementTitle = modal.querySelector('#project-placement-title');
+  const resolutionEl = modal.querySelector('#project-placement-resolution');
+
+  const runAssembly = (isReplay = false) => {
+    if (!canvasEl) return;
+    triggerLiveAssembly(canvasEl, {
+      brand: project.id,
+      placement: activePlacement,
+      initialDelayMs: isReplay ? 0 : ASSEMBLY_MODAL_DELAY_MS,
+      isReplay
+    });
+  };
+  runAssembly();
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => runAssembly(true));
+  }
+
+  modal.querySelectorAll('[data-select-project-placement]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const nextId = pill.getAttribute('data-select-project-placement');
+      const nextPlacement = placements.find((placement) => String(placement.id) === nextId);
+      if (!nextPlacement) return;
+      activePlacement = nextPlacement;
+      modal.querySelectorAll('[data-select-project-placement]').forEach((button) => {
+        const active = button === pill;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-selected', String(active));
+      });
+      if (placementTitle) {
+        placementTitle.textContent =
+          activePlacement.label || activePlacement.name || activePlacement.id;
+      }
+      if (resolutionEl) resolutionEl.textContent = placementResolution(activePlacement);
+      runAssembly();
+    });
+  });
+}
+
 /**
  * Live 11-Ratio Multi-Layer Remotion Assembly Modal for all XEXYMIX placements
  * Switching any ratio pill cleanly tears down prior layers and re-mounts the target archetype.
  */
 function openRatioPreviewModal(manifest, placementId) {
+  const project = currentProject || PROJECTS_REGISTRY.xexymix;
+  if (project.id === 'meritz') {
+    openDeepZoomModal(manifest, 'opt2_monumental');
+    return;
+  }
+  if (Object.prototype.hasOwnProperty.call(BRAND_ASSEMBLY_LAYERS, project.id)) {
+    openProjectLayersModal(project, placementId);
+    return;
+  }
+
   const modal = document.getElementById('meritz-deep-zoom-modal');
   if (!modal) return;
 
@@ -2077,9 +2324,15 @@ function renderKeepsakeFolder(project, locale) {
     ratio: placement.ratio || placement.aspectRatio || '',
     resolution:
       placement.resolution ||
-      (placement.width && placement.height ? `${placement.width}x${placement.height}` : '')
+      (placement.width && placement.height ? `${placement.width}x${placement.height}` : ''),
+    downloadUrl:
+      (project.downloads && project.downloads.packageZipUrl) ||
+      placement.psdUrl ||
+      placement.download ||
+      placement.downloadUrl ||
+      ''
   }));
-  const itemsSignature = items.map((item) => `${item.id || ''}:${item.file}`).join('|');
+  const itemsSignature = items.map((item) => `${item.id || ''}:${item.file}:${item.downloadUrl || ''}`).join('|');
 
   if (
     AppState.keepsakeFolder &&
@@ -2097,6 +2350,7 @@ function renderKeepsakeFolder(project, locale) {
   AppState.keepsakeFolder = new window.KeepsakeFolder({
     containerSelector: container,
     items,
+    downloads: project.downloads || null,
     tabLabel:
       project.id === 'xexymix'
         ? 'ARCHIVE // XEXYMIX_11_RATIOS'
@@ -2114,15 +2368,35 @@ function applyProjectView(projectId) {
   if (!project) return;
   currentProject = project;
 
-  console.log('[Router] Switched to project:', project.id);
+  console.log('[Router] Applying synchronized view for:', project.id);
+  const translate = (key, fallback = '') => t(AppState.locale, key, fallback);
 
   document.querySelectorAll('.project-tab-btn, [data-project]').forEach((btn) => {
     const pId = btn.getAttribute('data-project') || btn.getAttribute('href')?.replace('#', '');
     btn.classList.toggle('active', pId === project.id);
   });
 
+  const tickerEl =
+    document.querySelector('.ticker-announcement') ||
+    document.querySelector('#telemetry-announcement') ||
+    document.querySelector('.telemetry-title');
+  if (tickerEl && project.headerTelemetry && project.headerTelemetry.tickerKey) {
+    tickerEl.textContent = translate(project.headerTelemetry.tickerKey, tickerEl.textContent);
+  }
+
+  if (project.headerTelemetry && Array.isArray(project.headerTelemetry.pills)) {
+    const pillEls = document.querySelectorAll(
+      '.telemetry-pill, .status-pill, .command-meta-pills .meta-pill'
+    );
+    project.headerTelemetry.pills.forEach((pillData, index) => {
+      if (pillEls[index]) {
+        pillEls[index].textContent = translate(pillData.key, pillEls[index].textContent);
+      }
+    });
+  }
+
   const isMeritz = project.id === 'meritz';
-  const threeContainer = document.getElementById('hero-three-container');
+  const threeContainer = document.querySelector('#hero-three-container');
   const heroCanvasWrap = document.querySelector('#zone-hero .hero-cad-canvas-wrap');
 
   if (threeContainer) {
@@ -2136,18 +2410,24 @@ function applyProjectView(projectId) {
     }
   }
 
-  if (heroCanvasWrap) {
-    let backdrop = heroCanvasWrap.querySelector('.hero-backdrop-img');
-    const fallbackImage = heroCanvasWrap.querySelector('#hero-fallback-img');
-    if (!isMeritz && project.hero && project.hero.backdropImage) {
-      if (!backdrop) {
-        backdrop = document.createElement('img');
-        backdrop.className = 'hero-backdrop-img';
-        backdrop.alt = project.brandName || project.campaignTitle || '';
-        backdrop.style.cssText =
-          'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0;pointer-events:none;';
-        heroCanvasWrap.prepend(backdrop);
-      }
+  const heroContainer =
+    document.querySelector('#hero-stage-container') ||
+    heroCanvasWrap ||
+    document.querySelector('#zone-hero') ||
+    document.querySelector('.hero-viewport');
+  if (heroContainer) {
+    let backdrop =
+      heroContainer.querySelector('.hero-backdrop-img') ||
+      heroContainer.querySelector('#hero-fallback-img');
+    if (!backdrop && !isMeritz && project.hero && project.hero.backdropImage) {
+      backdrop = document.createElement('img');
+      backdrop.className = 'hero-backdrop-img';
+      backdrop.alt = project.brandName || project.campaignTitle || '';
+      backdrop.style.cssText =
+        'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0;pointer-events:none;';
+      heroContainer.prepend(backdrop);
+    }
+    if (backdrop && !isMeritz && project.hero && project.hero.backdropImage) {
       backdrop.src = resolveAssetPath(project.hero.backdropImage);
       backdrop.alt = project.brandName || project.campaignTitle || '';
       backdrop.hidden = false;
@@ -2156,23 +2436,167 @@ function applyProjectView(projectId) {
       backdrop.hidden = true;
       backdrop.style.display = 'none';
     }
-    if (fallbackImage) {
-      fallbackImage.hidden = isMeritz;
-      fallbackImage.style.display = isMeritz ? 'none' : '';
-    }
 
     if (activeSnowEffect) {
       activeSnowEffect.destroy();
       activeSnowEffect = null;
     }
     if (project.hero && project.hero.enableSnowEffect === true) {
-      activeSnowEffect = new ChristmasSnowfall(heroCanvasWrap);
+      activeSnowEffect = new ChristmasSnowfall(heroContainer);
     }
   }
 
   updateProjectHeroCopy(project);
+  const eyebrowEl =
+    document.querySelector('#hero-eyebrow') ||
+    document.querySelector('.hero-eyebrow') ||
+    document.querySelector('.hero-stage-eyebrow');
+  const badgeEl =
+    document.querySelector('#hero-badge') ||
+    document.querySelector('.hero-badge') ||
+    document.querySelector('#zone-hero .hero-meta-row .amber-badge');
+  const titleEl =
+    document.querySelector('#hero-title') ||
+    document.querySelector('.hero-title');
+  const subtitleEl =
+    document.querySelector('#hero-subtitle') ||
+    document.querySelector('.hero-subtitle');
+  if (eyebrowEl && project.hero && project.hero.eyebrowKey) {
+    eyebrowEl.textContent = translate(project.hero.eyebrowKey, eyebrowEl.textContent);
+  }
+  if (badgeEl) {
+    badgeEl.textContent = translate(`${project.id}.hero_badge`, project.category || badgeEl.textContent);
+  }
+  if (titleEl && project.hero && project.hero.titleKey) {
+    titleEl.textContent = translate(project.hero.titleKey, project.campaignTitle);
+  }
+  if (subtitleEl && project.hero && project.hero.subtitleKey) {
+    subtitleEl.textContent = translate(project.hero.subtitleKey, subtitleEl.textContent);
+  }
+
+  if (project.workflowBKeepsake) {
+    const sectionTitleEl =
+      document.querySelector('#zone-variants-title') ||
+      document.querySelector('#keepsake-title') ||
+      document.querySelector('#zone-xexymix .section-title') ||
+      document.querySelector('.keepsake-title') ||
+      document.querySelector('#xexymix-heading');
+    const sectionDescEl =
+      document.querySelector('#zone-variants-desc') ||
+      document.querySelector('#keepsake-desc') ||
+      document.querySelector('#zone-xexymix .section-desc') ||
+      document.querySelector('.keepsake-desc') ||
+      document.querySelector('#zone-xexymix .zone-subtitle');
+    const sourceBadgeEl =
+      document.querySelector('#source-file-badge') ||
+      document.querySelector('.source-file-badge') ||
+      document.querySelector('#zone-xexymix [data-xexymix-meta] .placeholder-telemetry span:first-child');
+
+    if (sectionTitleEl && project.workflowBKeepsake.sectionTitleKey) {
+      sectionTitleEl.textContent = translate(
+        project.workflowBKeepsake.sectionTitleKey,
+        sectionTitleEl.textContent
+      );
+    }
+    if (sectionDescEl && project.workflowBKeepsake.sectionDescKey) {
+      sectionDescEl.textContent = translate(
+        project.workflowBKeepsake.sectionDescKey,
+        sectionDescEl.textContent
+      );
+    }
+    if (sourceBadgeEl && project.workflowBKeepsake.sourceFileBadge) {
+      sourceBadgeEl.textContent = project.workflowBKeepsake.sourceFileBadge;
+    }
+
+    const bulletEls = document.querySelectorAll(
+      '#zone-xexymix .feature-box p, .keepsake-feature-bullet, #zone-xexymix .engine-highlights-strip .highlight-chip > span:not(.highlight-chip-dot)'
+    );
+    if (Array.isArray(project.workflowBKeepsake.featureBullets)) {
+      project.workflowBKeepsake.featureBullets.forEach((bulletKey, index) => {
+        if (bulletEls[index]) {
+          bulletEls[index].textContent = translate(bulletKey, bulletEls[index].textContent);
+        }
+      });
+    }
+  }
+
+  if (heroCanvasWrap) {
+    const fallbackImage = heroCanvasWrap.querySelector('#hero-fallback-img');
+    if (fallbackImage) {
+      fallbackImage.hidden = isMeritz;
+      fallbackImage.style.display = isMeritz ? 'none' : '';
+    }
+  }
+
   syncProjectHotspots(project, AppState.manifest, AppState.locale);
   renderKeepsakeFolder(project, AppState.locale);
+
+  if (project.workflowBKeepsake && project.workflowBKeepsake.folderCover) {
+    const folderCover = project.workflowBKeepsake.folderCover;
+    const coverBadgeEl =
+      document.querySelector('.folder-badge, .keepsake-folder-badge') ||
+      document.querySelector('.keepsake-cover-badge > span:not(.keepsake-tab-dot)');
+    const coverTitleEl =
+      document.querySelector('.folder-title, .keepsake-folder-title, .keepsake-cover-title');
+    const coverBtnEl =
+      document.querySelector(
+        '.folder-cta-btn, .keepsake-folder-btn, .keepsake-cover-action-pill'
+      );
+    if (coverBadgeEl && folderCover.badge) {
+      coverBadgeEl.textContent = folderCover.badge;
+    }
+    if (coverTitleEl && folderCover.titleKey) {
+      coverTitleEl.textContent = translate(folderCover.titleKey, coverTitleEl.textContent);
+    }
+    if (coverBtnEl && folderCover.ctaKey) {
+      coverBtnEl.textContent = translate(folderCover.ctaKey, coverBtnEl.textContent);
+    }
+  }
+
+  const comparisonZone =
+    document.querySelector('#zone-meritz-comparison') ||
+    document.querySelector('.meritz-comparison-section') ||
+    document.querySelector('#zone-workflow-b') ||
+    document.querySelector('#zone-meritz');
+  if (comparisonZone) {
+    comparisonZone.style.display = isMeritz ? 'block' : 'none';
+  }
+
+  /* Wire dynamic project-level download buttons (#download-suite-btn, .btn-download-full-pack, .folder-download-btn, #xexymix-master-zip-btn) */
+  const downloadBtn =
+    document.querySelector('#download-suite-btn') ||
+    document.querySelector('.btn-download-full-pack') ||
+    document.querySelector('.folder-download-btn') ||
+    document.querySelector('#xexymix-master-zip-btn');
+  if (downloadBtn && project.downloads && project.downloads.packageZipUrl) {
+    downloadBtn.setAttribute('href', project.downloads.packageZipUrl);
+    downloadBtn.setAttribute('download', project.downloads.packageZipName || 'deliverables.zip');
+    downloadBtn.setAttribute('target', '_blank');
+    downloadBtn.setAttribute('rel', 'noopener noreferrer');
+    const labelSpan =
+      downloadBtn.querySelector('[data-i18n="keepsake.btn_download_zip"]') ||
+      downloadBtn.querySelector('span');
+    if (labelSpan) {
+      const suiteText =
+        AppState.lang === 'ko'
+          ? `${project.brandName || ''} 전체 에셋 다운로드 (.ZIP)`
+          : AppState.lang === 'vi'
+            ? `TẢI TRỌN BỘ ${project.brandName || ''} (.ZIP)`
+            : `DOWNLOAD ${project.brandName || ''} SUITE (.ZIP)`;
+      labelSpan.textContent = suiteText;
+    }
+  } else if (downloadBtn) {
+    downloadBtn.setAttribute('href', resolveAssetPath(SHOWCASE_CONFIG.xexymixZipPath));
+    downloadBtn.setAttribute('download', 'xexymix_11_sizes.zip');
+    downloadBtn.removeAttribute('target');
+    downloadBtn.removeAttribute('rel');
+    const labelSpan =
+      downloadBtn.querySelector('[data-i18n="keepsake.btn_download_zip"]') ||
+      downloadBtn.querySelector('span');
+    if (labelSpan) {
+      labelSpan.textContent = t(AppState.locale, 'keepsake.btn_download_zip', 'DOWNLOAD ALL 11 SIZES (.ZIP)');
+    }
+  }
 }
 
 function handleHashChange() {

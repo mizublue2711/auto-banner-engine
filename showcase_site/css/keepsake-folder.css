@@ -501,6 +501,31 @@
   font-weight: 700;
 }
 
+.keepsake-card-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  background: rgba(0, 229, 255, 0.12);
+  color: #00E5FF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  pointer-events: auto;
+}
+
+.keepsake-card-download-btn:hover {
+  background: rgba(0, 229, 255, 0.28);
+  border-color: #00E5FF;
+  color: #FFFFFF;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+}
+
 /* --------------------------------------------------------------------------
    Master ZIP Download CTA (Positioned Directly Beneath Keepsake Folder)
    -------------------------------------------------------------------------- */

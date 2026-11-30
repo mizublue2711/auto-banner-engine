@@ -72,7 +72,8 @@
     "status_passed": "통과",
     "watermark_compliant": "없음 (정상)",
     "footer_verified": "검수 완료",
-    "btn_download_zip": "11종 전체 배너 다운로드 (.ZIP)"
+    "btn_download_zip": "11종 전체 배너 다운로드 (.ZIP)",
+    "btn_download_psd": "PSD 다운로드"
   },
   "task2_meritz": {
     "title": "워크플로우 B // 메리츠 크리에이티브 시안",
@@ -154,6 +155,11 @@
     "modal_ratio_title": "실시간 파라메트릭 조합 // 젝시믹스 11종"
   },
   "gsshop": {
+    "ticker_announcement": ">_ GS SHOP 모바일라이브 — 2026 윈터 에디션 4개 규격 준비 완료",
+    "pill_workflow_a": "워크플로우 A: 1:1 마스터 라이브",
+    "pill_workflow_b": "워크플로우 B: 4개 DA 리사이즈",
+    "pill_qa_status": "브랜드 가이드라인 100% 준수",
+    "hero_eyebrow": "쇼케이스 스테이지 // 워크플로우 A // 1:1 마스터 윈터 버스트",
     "hero_badge": "GS SHOP DA 캠페인 · 2026 윈터 에디션",
     "hero_title": "GS SHOP 모바일라이브 — 겨울 라이브특가",
     "hero_subtitle": "LIVE 단 60분! 아즈르 블루와 눈꽃 배경 속 선물상자에서 쏟아지는 겨울 필수 아이템과 풍성한 할인 혜택.",
@@ -162,9 +168,22 @@
     "hotspot_live_title": "일렉트릭 로즈 (#ED0777) LIVE 뱃지",
     "hotspot_live_desc": "쿨한 겨울 블루 배경과 강렬한 대비를 이루는 핫핑크 뱃지로 60분 한정 라이브의 긴박감과 클릭 유도 극대화.",
     "hotspot_cta_title": "모바일 최적화 CTA 버튼",
-    "hotspot_cta_desc": "'라이브 혜택 받고 쇼핑하기 >' 버튼을 모바일 안전 영역 내 정밀 배치하여 편의성 제공."
+    "hotspot_cta_desc": "'라이브 혜택 받고 쇼핑하기 >' 버튼을 모바일 안전 영역 내 정밀 배치하여 편의성 제공.",
+    "workflow_b_title": "워크플로우 B // GS SHOP 멀티 사이즈 배너 패키지",
+    "workflow_b_desc": "1:1 마스터 원본에서 파생되어 제품 왜곡이나 텍스트 잘림 없이 4개 매체별 표준 규격으로 완벽 전개.",
+    "bullet_layout": "비율별 스마트 레이아웃 반응형 전개 (1:1, 2:1, 6:5, 8:15)",
+    "bullet_product_integrity": "선물상자 및 주요 상품 가림 없는 클리어 뷰",
+    "bullet_brand_safety": "GS SHOP 브랜드 고유 컬러(Azure Blue & Electric Rose) 엄격 준수",
+    "bullet_psd_deliverables": "고해상도 레이어 분리 PSD 원본 포함 완료",
+    "folder_cover_title": "GS SHOP 4개 규격 디스플레이 배너 세트",
+    "folder_cover_cta": "[ 클릭하여 4개 규격 전체 보기 ]"
   },
   "cosrx": {
+    "ticker_announcement": ">_ COSRX × ULTA Beauty — 얼리 블랙프라이데이 무중력 스위트 준비 완료",
+    "pill_workflow_a": "워크플로우 A: 1:1 마스터 리퀴드 크롬",
+    "pill_workflow_b": "워크플로우 B: 4개 글로벌 규격",
+    "pill_qa_status": "브랜드 가이드라인 100% 준수",
+    "hero_eyebrow": "쇼케이스 스테이지 // 워크플로우 A // 1:1 마스터 리퀴드 크롬",
     "hero_badge": "미국 블랙프라이데이 캠페인 · COSRX × ULTA BEAUTY",
     "hero_title": "COSRX × ULTA — 얼리 블랙프라이데이 무중력 에디션",
     "hero_subtitle": "3D 리퀴드 크롬 타이포그래피와 시그니처 얼타 캐롯 오렌지 쇼핑백(#F26B1C)에서 쏟아지는 무중력 스킨케어 버스트.",
@@ -173,6 +192,14 @@
     "hotspot_headline_title": "3D 리퀴드 크롬 헤드라인 & 얼리 액세스 리본",
     "hotspot_headline_desc": "미래지향적 광택의 3D 메탈릭 'BLACK FRIDAY' 조형과 유려한 실버 실크 리본으로 프리미엄 럭셔리 무드 극대화.",
     "hotspot_cta_title": "UP TO 30% OFF 뱃지 & SHOP NOW 전환 독",
-    "hotspot_cta_desc": "강렬한 네온 오렌지 입체 할인 뱃지와 엄격한 모바일 안전 영역을 준수한 캡슐형 'SHOP NOW >' CTA 버튼."
+    "hotspot_cta_desc": "강렬한 네온 오렌지 입체 할인 뱃지와 엄격한 모바일 안전 영역을 준수한 캡슐형 'SHOP NOW >' CTA 버튼.",
+    "workflow_b_title": "워크플로우 B // COSRX × ULTA 글로벌 디스플레이 배너 패키지",
+    "workflow_b_desc": "1:1 마스터의 3D 샌드위치 깊이감을 유지하며 미국 4대 디지털 광고 규격(Meta Story, Google Demand Gen, Criteo Vertical)으로 완벽 전개.",
+    "bullet_layout": "샌드위치 뎁스 멀티 비율 반응형 스케일링 (1:1, 9:16, 1.91:1, 2:3)",
+    "bullet_product_integrity": "무중력 입체감 보존: 제품 외곽선 잘림 없는 자연스러운 부유감",
+    "bullet_brand_safety": "시그니처 얼타 캐롯 오렌지(#F26B1C) 및 옵시디언 캔버스 표준 완벽 준수",
+    "bullet_psd_deliverables": "글로벌 미디어 바잉을 위한 고해상도 레이어 분리 PSD 4종 완비",
+    "folder_cover_title": "COSRX × ULTA 4개 규격 디스플레이 배너 세트",
+    "folder_cover_cta": "[ 클릭하여 4개 규격 전체 보기 ]"
   }
 }

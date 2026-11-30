@@ -1,0 +1,846 @@
+{
+  "directive_id": "EXECUTE_COSRX_MULTI_SIZE_RESIZING_WITH_INDIVIDUAL_PSDS",
+  "banner_id": "cosrx_meta_1080x1920",
+  "placement": "META_STORY_REEL",
+  "layout_mode": "CENTER_VERTICAL_STORY",
+  "manifest_source": "engine/manifests/cosrx_meta_1080x1920_manifest.json",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "deliverables": {
+    "png": "output/TASK_COSRX/resized/cosrx_meta_1080x1920.png",
+    "psd": "output/TASK_COSRX/resized/cosrx_meta_1080x1920.psd"
+  },
+  "psd_groups": [
+    "01_BACKDROP",
+    "02_PEDESTAL_STAGE",
+    "03_ULTA_BAG",
+    "04_PRODUCTS",
+    "05_PARTICLES_SWATCHES",
+    "06_HERO_METRIC_30",
+    "07_TYPOGRAPHY_HEADLINE",
+    "08_UI_DOCK_CTA"
+  ],
+  "layers": [
+    {
+      "z_index": "Z=01",
+      "layer_id": "z01_backdrop_obsidian_wall",
+      "group_name": "01_BACKDROP",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/comp_stage_backdrop_wall.png",
+      "bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "psd_bbox_unclipped": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "target_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=02a",
+      "layer_id": "z02a_stage_circular_mirror",
+      "group_name": "02_PEDESTAL_STAGE",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z02a_stage_circular_mirror.png",
+      "bbox": [
+        123,
+        471,
+        854,
+        853
+      ],
+      "psd_bbox_unclipped": [
+        123,
+        471,
+        854,
+        853
+      ],
+      "target_bbox": [
+        -122,
+        451,
+        1325,
+        1041
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=02a1",
+      "layer_id": "z02b_shadow_branches_left",
+      "group_name": "02_PEDESTAL_STAGE",
+      "is_procedural": true,
+      "file_path": "procedural:drop_shadow:z02b_stage_branches_left",
+      "bbox": [
+        0,
+        516,
+        258,
+        789
+      ],
+      "psd_bbox_unclipped": [
+        -86,
+        516,
+        344,
+        789
+      ],
+      "target_bbox": [
+        -196,
+        380,
+        1394,
+        1095
+      ],
+      "blend_mode": "multiply",
+      "opacity": 0.38
+    },
+    {
+      "z_index": "Z=02b",
+      "layer_id": "z02b_stage_branches_left",
+      "group_name": "02_PEDESTAL_STAGE",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z02b_stage_branches_left.png",
+      "bbox": [
+        0,
+        534,
+        232,
+        749
+      ],
+      "psd_bbox_unclipped": [
+        -59,
+        534,
+        291,
+        750
+      ],
+      "target_bbox": [
+        -157,
+        412,
+        1394,
+        1095
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=02b1",
+      "layer_id": "z02c_shadow_branches_right",
+      "group_name": "02_PEDESTAL_STAGE",
+      "is_procedural": true,
+      "file_path": "procedural:drop_shadow:z02c_stage_branches_right",
+      "bbox": [
+        847,
+        516,
+        233,
+        782
+      ],
+      "psd_bbox_unclipped": [
+        847,
+        516,
+        348,
+        789
+      ],
+      "target_bbox": [
+        -196,
+        380,
+        1394,
+        1095
+      ],
+      "blend_mode": "multiply",
+      "opacity": 0.38
+    },
+    {
+      "z_index": "Z=02c",
+      "layer_id": "z02c_stage_branches_right",
+      "group_name": "02_PEDESTAL_STAGE",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z02c_stage_branches_right.png",
+      "bbox": [
+        872,
+        534,
+        208,
+        734
+      ],
+      "psd_bbox_unclipped": [
+        872,
+        534,
+        295,
+        750
+      ],
+      "target_bbox": [
+        -157,
+        412,
+        1394,
+        1095
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=02d",
+      "layer_id": "z02d_stage_stone_pedestal",
+      "group_name": "02_PEDESTAL_STAGE",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z02d_stage_stone_pedestal.png",
+      "bbox": [
+        121,
+        1145,
+        860,
+        320
+      ],
+      "psd_bbox_unclipped": [
+        121,
+        1145,
+        860,
+        320
+      ],
+      "target_bbox": [
+        -157,
+        412,
+        1394,
+        1095
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=03a",
+      "layer_id": "z03a_ulta_bag_contact_shadow",
+      "group_name": "03_ULTA_BAG",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z03a_ulta_bag_contact_shadow.png",
+      "bbox": [
+        280,
+        1203,
+        559,
+        46
+      ],
+      "psd_bbox_unclipped": [
+        280,
+        1203,
+        559,
+        46
+      ],
+      "target_bbox": [
+        280,
+        1203,
+        559,
+        46
+      ],
+      "blend_mode": "multiply",
+      "opacity": 0.7
+    },
+    {
+      "z_index": "Z=03b",
+      "layer_id": "z03b_ulta_bag_back",
+      "group_name": "03_ULTA_BAG",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/03_decor_bag_back.png",
+      "bbox": [
+        301,
+        814,
+        549,
+        392
+      ],
+      "psd_bbox_unclipped": [
+        301,
+        814,
+        549,
+        392
+      ],
+      "target_bbox": [
+        197,
+        733,
+        723,
+        542
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04a",
+      "layer_id": "z04a_product_holiday_kit",
+      "group_name": "04_PRODUCTS",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/04_product_holiday_kit.png",
+      "bbox": [
+        454,
+        781,
+        212,
+        286
+      ],
+      "psd_bbox_unclipped": [
+        454,
+        781,
+        212,
+        286
+      ],
+      "target_bbox": [
+        454,
+        781,
+        220,
+        286
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04b",
+      "layer_id": "z04b_product_snail_essence",
+      "group_name": "04_PRODUCTS",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/05_product_snail_essence.png",
+      "bbox": [
+        372,
+        789,
+        96,
+        298
+      ],
+      "psd_bbox_unclipped": [
+        372,
+        789,
+        96,
+        298
+      ],
+      "target_bbox": [
+        372,
+        789,
+        94,
+        294
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04c",
+      "layer_id": "z04c_product_peptide_serum",
+      "group_name": "04_PRODUCTS",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/06_product_peptide_serum.png",
+      "bbox": [
+        636,
+        808,
+        94,
+        292
+      ],
+      "psd_bbox_unclipped": [
+        636,
+        808,
+        94,
+        292
+      ],
+      "target_bbox": [
+        636,
+        808,
+        94,
+        287
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04d",
+      "layer_id": "z04e_accessory_brush_applicator",
+      "group_name": "04_PRODUCTS",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/08b_accessory_brush_applicator.png",
+      "bbox": [
+        269,
+        841,
+        76,
+        196
+      ],
+      "psd_bbox_unclipped": [
+        269,
+        841,
+        76,
+        196
+      ],
+      "target_bbox": [
+        269,
+        841,
+        76,
+        197
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04e",
+      "layer_id": "z04d_product_pdrn_glaze_mask",
+      "group_name": "04_PRODUCTS",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/08_product_pdrn_pack.png",
+      "bbox": [
+        301,
+        836,
+        121,
+        259
+      ],
+      "psd_bbox_unclipped": [
+        301,
+        836,
+        121,
+        259
+      ],
+      "target_bbox": [
+        301,
+        836,
+        100,
+        258
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04f",
+      "layer_id": "z04f_product_snail_cream",
+      "group_name": "04_PRODUCTS",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z04f_product_snail_cream.png",
+      "bbox": [
+        722,
+        846,
+        100,
+        175
+      ],
+      "psd_bbox_unclipped": [
+        722,
+        846,
+        100,
+        175
+      ],
+      "target_bbox": [
+        722,
+        817,
+        118,
+        204
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04g",
+      "layer_id": "z04_shadow_inner_rim",
+      "group_name": "04_PRODUCTS",
+      "is_procedural": true,
+      "file_path": "procedural:inner_rim_ao",
+      "bbox": [
+        298,
+        923,
+        518,
+        125
+      ],
+      "psd_bbox_unclipped": [
+        298,
+        923,
+        518,
+        125
+      ],
+      "target_bbox": [
+        248,
+        923,
+        623,
+        125
+      ],
+      "blend_mode": "multiply",
+      "opacity": 0.65
+    },
+    {
+      "z_index": "Z=04h",
+      "layer_id": "z04g_ulta_bag_front",
+      "group_name": "04_PRODUCTS",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/09_decor_bag_front.png",
+      "bbox": [
+        243,
+        929,
+        631,
+        304
+      ],
+      "psd_bbox_unclipped": [
+        243,
+        929,
+        631,
+        304
+      ],
+      "target_bbox": [
+        197,
+        733,
+        723,
+        542
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=09a",
+      "layer_id": "z09a_fx_crystals_back",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z09a_fx_crystals_back.png",
+      "bbox": [
+        188,
+        907,
+        152,
+        79
+      ],
+      "psd_bbox_unclipped": [
+        188,
+        907,
+        152,
+        79
+      ],
+      "target_bbox": [
+        188,
+        907,
+        152,
+        79
+      ],
+      "blend_mode": "normal",
+      "opacity": 0.0
+    },
+    {
+      "z_index": "Z=09b",
+      "layer_id": "z09b_swatch_pdrn_biogel",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/comp_fx_swatch_pdrn.png",
+      "bbox": [
+        232,
+        746,
+        72,
+        88
+      ],
+      "psd_bbox_unclipped": [
+        232,
+        746,
+        72,
+        88
+      ],
+      "target_bbox": [
+        214,
+        746,
+        90,
+        88
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=10a",
+      "layer_id": "z10a_fx_droplets_serum",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z10a_fx_droplets_serum.png",
+      "bbox": [
+        737,
+        747,
+        98,
+        77
+      ],
+      "psd_bbox_unclipped": [
+        737,
+        747,
+        98,
+        77
+      ],
+      "target_bbox": [
+        718,
+        747,
+        117,
+        77
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=10b",
+      "layer_id": "z10b_fx_crystals_hyaluronic",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z10b_fx_crystals_hyaluronic.png",
+      "bbox": [
+        830,
+        923,
+        108,
+        85
+      ],
+      "psd_bbox_unclipped": [
+        830,
+        923,
+        108,
+        85
+      ],
+      "target_bbox": [
+        812,
+        923,
+        144,
+        103
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=10c",
+      "layer_id": "z10c_fx_lid_sparkles",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z10c_fx_lid_sparkles.png",
+      "bbox": [
+        361,
+        755,
+        353,
+        131
+      ],
+      "psd_bbox_unclipped": [
+        361,
+        755,
+        353,
+        131
+      ],
+      "target_bbox": [
+        361,
+        755,
+        353,
+        131
+      ],
+      "blend_mode": "screen",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=11b",
+      "layer_id": "z11b_hero_metric_30_mesh",
+      "group_name": "06_HERO_METRIC_30",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/comp_promo_30_mesh.png",
+      "bbox": [
+        273,
+        1438,
+        533,
+        131
+      ],
+      "psd_bbox_unclipped": [
+        273,
+        1438,
+        533,
+        131
+      ],
+      "target_bbox": [
+        180,
+        1414,
+        719,
+        179
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=12a",
+      "layer_id": "z12a_logo_cosrx",
+      "group_name": "07_TYPOGRAPHY_HEADLINE",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z12a_logo_cosrx.png",
+      "bbox": [
+        96,
+        199,
+        188,
+        42
+      ],
+      "psd_bbox_unclipped": [
+        96,
+        199,
+        188,
+        42
+      ],
+      "target_bbox": [
+        65,
+        176,
+        250,
+        88
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=12b",
+      "layer_id": "z12b_logo_ulta",
+      "group_name": "07_TYPOGRAPHY_HEADLINE",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/z12b_logo_ulta.png",
+      "bbox": [
+        811,
+        183,
+        175,
+        74
+      ],
+      "psd_bbox_unclipped": [
+        811,
+        183,
+        175,
+        74
+      ],
+      "target_bbox": [
+        782,
+        160,
+        233,
+        120
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=13",
+      "layer_id": "z13_ribbon_early_access",
+      "group_name": "07_TYPOGRAPHY_HEADLINE",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/comp_ribbon_early_access.png",
+      "bbox": [
+        62,
+        512,
+        956,
+        228
+      ],
+      "psd_bbox_unclipped": [
+        62,
+        512,
+        956,
+        228
+      ],
+      "target_bbox": [
+        62,
+        512,
+        956,
+        229
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=14",
+      "layer_id": "z14_headline_black_friday",
+      "group_name": "07_TYPOGRAPHY_HEADLINE",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/comp_headline_black_friday.png",
+      "bbox": [
+        200,
+        317,
+        681,
+        94
+      ],
+      "psd_bbox_unclipped": [
+        200,
+        317,
+        681,
+        94
+      ],
+      "target_bbox": [
+        200,
+        317,
+        681,
+        94
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=15",
+      "layer_id": "z15_cta_capsule_shop_now",
+      "group_name": "08_UI_DOCK_CTA",
+      "is_procedural": false,
+      "file_path": "assets/brands/COSRX/layers/comp_cta_capsule_shop_now.png",
+      "bbox": [
+        354,
+        1575,
+        371,
+        120
+      ],
+      "psd_bbox_unclipped": [
+        354,
+        1575,
+        371,
+        120
+      ],
+      "target_bbox": [
+        354,
+        1575,
+        371,
+        120
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    }
+  ],
+  "elements": [
+    {
+      "id": "cosrx_logo",
+      "role": "logo",
+      "bbox": {
+        "x": 65,
+        "y": 176,
+        "width": 250,
+        "height": 88
+      }
+    },
+    {
+      "id": "ulta_logo",
+      "role": "logo",
+      "bbox": {
+        "x": 782,
+        "y": 160,
+        "width": 233,
+        "height": 120
+      }
+    },
+    {
+      "id": "headline_black_friday",
+      "role": "headline",
+      "bbox": {
+        "x": 200,
+        "y": 317,
+        "width": 681,
+        "height": 94
+      }
+    },
+    {
+      "id": "ribbon_early_access_text",
+      "role": "ribbon",
+      "bbox": {
+        "x": 435,
+        "y": 627,
+        "width": 210,
+        "height": 20
+      }
+    },
+    {
+      "id": "hero_metric_30",
+      "role": "discount",
+      "bbox": {
+        "x": 180,
+        "y": 1414,
+        "width": 719,
+        "height": 179
+      }
+    },
+    {
+      "id": "cta_capsule_shop_now",
+      "role": "cta",
+      "bbox": {
+        "x": 381,
+        "y": 1594,
+        "width": 318,
+        "height": 70
+      }
+    }
+  ],
+  "elapsed_sec": 6.642
+}

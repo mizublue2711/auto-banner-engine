@@ -1,0 +1,626 @@
+{
+  "directive": "EXECUTE_COSRX_MULTI_SIZE_RESIZING_WITH_INDIVIDUAL_PSDS",
+  "brand": "cosrx",
+  "placement": "GOOGLE_DEMAND_GEN",
+  "banner_id": "cosrx_demandgen_1200x628",
+  "layout_mode": "SPLIT_LEFT",
+  "master_source": "engine/manifests/cosrx_master_manifest.json",
+  "version": "1.1.0",
+  "canvas": {
+    "width": 1200,
+    "height": 628,
+    "dpi": 72,
+    "color_space": "sRGB",
+    "background_rgba": [
+      18,
+      18,
+      22,
+      255
+    ],
+    "horizon_y": 435
+  },
+  "outputs": {
+    "png": "output/TASK_COSRX/resized/cosrx_demandgen_1200x628.png",
+    "psd": "output/TASK_COSRX/resized/cosrx_demandgen_1200x628.psd",
+    "qa_json": "output/TASK_COSRX/resized/cosrx_demandgen_1200x628.json"
+  },
+  "psd_groups_order": [
+    "01_BACKDROP",
+    "02_PEDESTAL_STAGE",
+    "03_ULTA_BAG",
+    "04_PRODUCTS",
+    "05_PARTICLES_SWATCHES",
+    "06_HERO_METRIC_30",
+    "07_TYPOGRAPHY_HEADLINE",
+    "08_UI_DOCK_CTA"
+  ],
+  "layers": [
+    {
+      "z_index": "Z=01",
+      "layer_id": "z01_backdrop_obsidian_wall",
+      "group_name": "01_BACKDROP",
+      "file_path": "assets/brands/COSRX/layers/comp_stage_backdrop_wall.png",
+      "bbox": [
+        0,
+        0,
+        1200,
+        628
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "content_padding": [
+        216,
+        216,
+        216,
+        216
+      ],
+      "horizon_y": 435
+    },
+    {
+      "z_index": "Z=02a",
+      "layer_id": "z02a_stage_circular_mirror",
+      "group_name": "02_PEDESTAL_STAGE",
+      "file_path": "assets/brands/COSRX/layers/z02a_stage_circular_mirror.png",
+      "bbox": [
+        449,
+        -56,
+        934,
+        734
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=02a1",
+      "layer_id": "z02b_shadow_branches_left",
+      "group_name": "02_PEDESTAL_STAGE",
+      "is_procedural": true,
+      "procedural": "drop_shadow",
+      "file_path": "procedural:drop_shadow:z02b_stage_branches_left",
+      "source_file_path": "assets/brands/COSRX/layers/z02b_stage_branches_left.png",
+      "bbox": [
+        424,
+        -83,
+        983,
+        772
+      ],
+      "blend_mode": "multiply",
+      "color_tint": "#1a2634",
+      "opacity": 0.38,
+      "blur_radius": 13.0,
+      "offset_dx": 0,
+      "offset_dy": 7,
+      "root_feather_frac": 0.14,
+      "root_feather_blur": 4.0
+    },
+    {
+      "z_index": "Z=02b",
+      "layer_id": "z02b_stage_branches_left",
+      "group_name": "02_PEDESTAL_STAGE",
+      "file_path": "assets/brands/COSRX/layers/z02b_stage_branches_left.png",
+      "bbox": [
+        424,
+        -83,
+        983,
+        772
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "root_feather_frac": 0.14,
+      "root_feather_blur": 4.0
+    },
+    {
+      "z_index": "Z=02b1",
+      "layer_id": "z02c_shadow_branches_right",
+      "group_name": "02_PEDESTAL_STAGE",
+      "is_procedural": true,
+      "procedural": "drop_shadow",
+      "file_path": "procedural:drop_shadow:z02c_stage_branches_right",
+      "source_file_path": "assets/brands/COSRX/layers/z02c_stage_branches_right.png",
+      "bbox": [
+        424,
+        -83,
+        983,
+        772
+      ],
+      "blend_mode": "multiply",
+      "color_tint": "#1a2634",
+      "opacity": 0.38,
+      "blur_radius": 13.0,
+      "offset_dx": 0,
+      "offset_dy": 7,
+      "root_feather_frac": 0.14,
+      "root_feather_blur": 4.0
+    },
+    {
+      "z_index": "Z=02c",
+      "layer_id": "z02c_stage_branches_right",
+      "group_name": "02_PEDESTAL_STAGE",
+      "file_path": "assets/brands/COSRX/layers/z02c_stage_branches_right.png",
+      "bbox": [
+        424,
+        -83,
+        983,
+        772
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "root_feather_frac": 0.14,
+      "root_feather_blur": 4.0
+    },
+    {
+      "z_index": "Z=02d",
+      "layer_id": "z02d_stage_stone_pedestal",
+      "group_name": "02_PEDESTAL_STAGE",
+      "file_path": "assets/brands/COSRX/layers/z02d_stage_stone_pedestal.png",
+      "bbox": [
+        424,
+        -83,
+        983,
+        772
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=03a",
+      "layer_id": "z03a_ulta_bag_contact_shadow",
+      "group_name": "03_ULTA_BAG",
+      "file_path": "assets/brands/COSRX/layers/z03a_ulta_bag_contact_shadow.png",
+      "bbox": [
+        732,
+        474,
+        389,
+        32
+      ],
+      "cx": 622,
+      "cy": 980,
+      "angle": 0.0,
+      "scale": 0.88,
+      "blend_mode": "multiply",
+      "opacity": 0.7
+    },
+    {
+      "z_index": "Z=03b",
+      "layer_id": "z03b_ulta_bag_back",
+      "group_name": "03_ULTA_BAG",
+      "file_path": "assets/brands/COSRX/layers/03_decor_bag_back.png",
+      "kinematic_lock": "bag_twin_1024x768",
+      "bbox": [
+        673,
+        143,
+        510,
+        382
+      ],
+      "cx": 927.87,
+      "base_y": 493.61,
+      "angle": 0.0,
+      "scale": 0.497381625,
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04a",
+      "layer_id": "z04a_product_holiday_kit",
+      "group_name": "04_PRODUCTS",
+      "file_path": "assets/brands/COSRX/layers/04_product_holiday_kit.png",
+      "bbox": [
+        851,
+        176,
+        155,
+        202
+      ],
+      "cx": 929.04,
+      "cy": 277.16,
+      "angle": -0.1,
+      "use_direct_angle": true,
+      "scale": 0.88,
+      "target_h": 202,
+      "normalize_whitepoint": true,
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04b",
+      "layer_id": "z04b_product_snail_essence",
+      "group_name": "04_PRODUCTS",
+      "file_path": "assets/brands/COSRX/layers/05_product_snail_essence.png",
+      "bbox": [
+        797,
+        184,
+        66,
+        207
+      ],
+      "cx": 830.76,
+      "cy": 287.11,
+      "angle": -5.0,
+      "scale": 0.86,
+      "target_h": 207,
+      "normalize_whitepoint": true,
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04c",
+      "layer_id": "z04c_product_peptide_serum",
+      "group_name": "04_PRODUCTS",
+      "file_path": "assets/brands/COSRX/layers/06_product_peptide_serum.png",
+      "bbox": [
+        982,
+        198,
+        66,
+        202
+      ],
+      "cx": 1015.62,
+      "cy": 298.81,
+      "angle": 5.0,
+      "scale": 0.87,
+      "target_h": 202,
+      "normalize_whitepoint": false,
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04d",
+      "layer_id": "z04e_accessory_brush_applicator",
+      "group_name": "04_PRODUCTS",
+      "file_path": "assets/brands/COSRX/layers/08b_accessory_brush_applicator.png",
+      "bbox": [
+        724,
+        219,
+        53,
+        137
+      ],
+      "cx": 750.62,
+      "cy": 288.27,
+      "angle": -11.0,
+      "scale": 0.82,
+      "target_h": 137,
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04e",
+      "layer_id": "z04d_product_pdrn_glaze_mask",
+      "group_name": "04_PRODUCTS",
+      "file_path": "assets/brands/COSRX/layers/08_product_pdrn_pack.png",
+      "bbox": [
+        754,
+        215,
+        71,
+        183
+      ],
+      "cx": 789.23,
+      "cy": 306.41,
+      "angle": -7.5,
+      "scale": 0.84,
+      "target_h": 147,
+      "crop_bottom_frac": 0.72,
+      "normalize_whitepoint": true,
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=04f",
+      "layer_id": "z04f_product_snail_cream",
+      "group_name": "04_PRODUCTS",
+      "file_path": "assets/brands/COSRX/layers/z04f_product_snail_cream.png",
+      "bbox": [
+        1043,
+        202,
+        83,
+        144
+      ],
+      "cx": 878,
+      "cy": 629,
+      "angle": 12.5,
+      "scale": 0.85,
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "content_padding": [
+        0,
+        38,
+        24,
+        0
+      ]
+    },
+    {
+      "z_index": "Z=04g",
+      "layer_id": "z04_shadow_inner_rim",
+      "group_name": "04_PRODUCTS",
+      "procedural": "inner_rim_ao",
+      "bbox": [
+        709,
+        277,
+        438,
+        88
+      ],
+      "cx": 927.87,
+      "cy": 320.45,
+      "angle": 0.0,
+      "scale": 0.88,
+      "blend_mode": "multiply",
+      "opacity": 0.65,
+      "color_tint": "#260F04",
+      "is_procedural": true,
+      "file_path": "procedural:inner_rim_ao"
+    },
+    {
+      "z_index": "Z=04h",
+      "layer_id": "z04g_ulta_bag_front",
+      "group_name": "04_PRODUCTS",
+      "file_path": "assets/brands/COSRX/layers/09_decor_bag_front.png",
+      "kinematic_lock": "bag_twin_1024x768",
+      "bbox": [
+        673,
+        143,
+        510,
+        382
+      ],
+      "cx": 927.87,
+      "base_y": 493.61,
+      "angle": 0.0,
+      "scale": 0.497381625,
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=09a",
+      "layer_id": "z09a_fx_crystals_back",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "file_path": "assets/brands/COSRX/layers/z09a_fx_crystals_back.png",
+      "bbox": [
+        667,
+        265,
+        102,
+        53
+      ],
+      "blend_mode": "normal",
+      "opacity": 0.0
+    },
+    {
+      "z_index": "Z=09b",
+      "layer_id": "z09b_swatch_pdrn_biogel",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "file_path": "assets/brands/COSRX/layers/comp_fx_swatch_pdrn.png",
+      "bbox": [
+        690,
+        155,
+        61,
+        60
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "content_padding": [
+        24,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "z_index": "Z=10a",
+      "layer_id": "z10a_fx_droplets_serum",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "file_path": "assets/brands/COSRX/layers/z10a_fx_droplets_serum.png",
+      "bbox": [
+        1035,
+        156,
+        85,
+        56
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "content_padding": [
+        24,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "z_index": "Z=10b",
+      "layer_id": "z10b_fx_crystals_hyaluronic",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "file_path": "assets/brands/COSRX/layers/z10b_fx_crystals_hyaluronic.png",
+      "bbox": [
+        1103,
+        275,
+        99,
+        71
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "content_padding": [
+        24,
+        0,
+        24,
+        24
+      ]
+    },
+    {
+      "z_index": "Z=10c",
+      "layer_id": "z10c_fx_lid_sparkles",
+      "group_name": "05_PARTICLES_SWATCHES",
+      "file_path": "assets/brands/COSRX/layers/z10c_fx_lid_sparkles.png",
+      "bbox": [
+        789,
+        158,
+        253,
+        94
+      ],
+      "blend_mode": "screen",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=11b",
+      "layer_id": "z11b_hero_metric_30_mesh",
+      "group_name": "06_HERO_METRIC_30",
+      "file_path": "assets/brands/COSRX/layers/comp_promo_30_mesh.png",
+      "bbox": [
+        -3,
+        377,
+        546,
+        136
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "content_padding": [
+        85,
+        24,
+        85,
+        24
+      ]
+    },
+    {
+      "z_index": "Z=12a",
+      "layer_id": "z12a_logo_cosrx",
+      "group_name": "07_TYPOGRAPHY_HEADLINE",
+      "file_path": "assets/brands/COSRX/layers/z12a_logo_cosrx.png",
+      "bbox": [
+        64,
+        48,
+        204,
+        72
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "content_padding": [
+        32,
+        24,
+        32,
+        24
+      ]
+    },
+    {
+      "z_index": "Z=12b",
+      "layer_id": "z12b_logo_ulta",
+      "group_name": "07_TYPOGRAPHY_HEADLINE",
+      "file_path": "assets/brands/COSRX/layers/z12b_logo_ulta.png",
+      "bbox": [
+        286,
+        36,
+        189,
+        97
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "content_padding": [
+        30,
+        24,
+        30,
+        24
+      ]
+    },
+    {
+      "z_index": "Z=13",
+      "layer_id": "z13_ribbon_early_access",
+      "group_name": "07_TYPOGRAPHY_HEADLINE",
+      "file_path": "assets/brands/COSRX/layers/comp_ribbon_early_access.png",
+      "bbox": [
+        586,
+        14,
+        659,
+        158
+      ],
+      "source_crop": [
+        310,
+        155,
+        1562,
+        455
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=14",
+      "layer_id": "z14_headline_black_friday",
+      "group_name": "07_TYPOGRAPHY_HEADLINE",
+      "file_path": "assets/brands/COSRX/layers/comp_headline_black_friday.png",
+      "bbox": [
+        57,
+        225,
+        426,
+        59
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    },
+    {
+      "z_index": "Z=15",
+      "layer_id": "z15_cta_capsule_shop_now",
+      "group_name": "08_UI_DOCK_CTA",
+      "file_path": "assets/brands/COSRX/layers/comp_cta_capsule_shop_now.png",
+      "bbox": [
+        125,
+        502,
+        290,
+        94
+      ],
+      "blend_mode": "normal",
+      "opacity": 1.0
+    }
+  ],
+  "ui_qa_elements": [
+    {
+      "id": "cosrx_logo",
+      "role": "logo",
+      "bbox": {
+        "x": 64,
+        "y": 48,
+        "width": 204,
+        "height": 72
+      }
+    },
+    {
+      "id": "ulta_logo",
+      "role": "logo",
+      "bbox": {
+        "x": 286,
+        "y": 36,
+        "width": 189,
+        "height": 97
+      }
+    },
+    {
+      "id": "headline_black_friday",
+      "role": "headline",
+      "bbox": {
+        "x": 57,
+        "y": 225,
+        "width": 426,
+        "height": 59
+      }
+    },
+    {
+      "id": "ribbon_early_access_text",
+      "role": "ribbon",
+      "bbox": {
+        "x": 842,
+        "y": 93,
+        "width": 145,
+        "height": 14
+      }
+    },
+    {
+      "id": "hero_metric_30",
+      "role": "discount",
+      "bbox": {
+        "x": -3,
+        "y": 377,
+        "width": 546,
+        "height": 136
+      }
+    },
+    {
+      "id": "cta_capsule_shop_now",
+      "role": "cta",
+      "bbox": {
+        "x": 146,
+        "y": 517,
+        "width": 250,
+        "height": 55
+      }
+    }
+  ]
+}

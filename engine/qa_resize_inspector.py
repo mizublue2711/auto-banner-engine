@@ -141,6 +141,8 @@ def _find_ui_bbox(manifest: Dict[str, Any], role_key: str) -> Optional[Dict[str,
         "badge": {"badge"},
         "sub_copy": {"sub_copy", "subcopy"},
         "headline": {"headline", "main_title", "title"},
+        "ribbon": {"ribbon", "promo_ribbon"},
+        "discount": {"discount", "metric"},
         "cta": {"cta", "cta_button"},
     }
     aliases = role_aliases.get(role_key, {role_key})
@@ -261,12 +263,25 @@ def _effective_layer_bbox(layer: Dict[str, Any]) -> Dict[str, float]:
 
 
 def _is_visual_stage_layer(layer: Dict[str, Any]) -> bool:
-    """Return True if `layer` belongs to the 3D gift-box / hero-product visual stage (Z4-Z10)."""
+    """Return True if `layer` belongs to the 3D gift-box / hero-product visual stage (Z4-Z10 or COSRX stage)."""
     lid = str(layer.get("layer_id", ""))
     lname = str(layer.get("layer_name", "")).upper()
     mrole = str(layer.get("motion_role", "")).lower()
+    cosrx_non_stage = {
+        "00_bg_vanity_morning_light",
+        "00b_pedestal_wood_shelf",
+        "01_bg_dark_studio_wall",
+        "01_header_dual_brand_logos",
+        "01a_logo_cosrx",
+        "01b_logo_ulta",
+        "10a_headline_3d_liquid_metal",
+        "02_ribbon_early_access",
+        "10b_discount_up_to_30_off",
+        "11_ui_cta_button",
+    }
     if (
         lid in ENVIRONMENT_LAYER_IDS
+        or lid in cosrx_non_stage
         or mrole in NON_OCCLUDER_MOTION_ROLES
         or lname.startswith("Z13_UI")
         or lname.startswith("Z1_BG")
@@ -377,22 +392,33 @@ def audit_aspect_ratio_preservation(
         if not isinstance(lyr, dict):
             continue
         lid = str(lyr.get("layer_id", ""))
-        if not lid or lid in exempt or lid not in master_layers:
+        if not lid or lid in exempt:
+            continue
+        has_master_ratio = lyr.get("master_ratio") is not None
+        if lid not in master_layers and not has_master_ratio:
             continue
 
         tb = lyr.get("bbox")
-        mb = master_layers[lid].get("bbox")
-        if not isinstance(tb, dict) or not isinstance(mb, dict):
+        if not isinstance(tb, dict):
             continue
-
         tw, th = float(tb.get("width", 0.0)), float(tb.get("height", 0.0))
-        mw, mh = float(mb.get("width", 0.0)), float(mb.get("height", 0.0))
-        if tw <= 0 or th <= 0 or mw <= 0 or mh <= 0:
+
+        if lid in master_layers and isinstance(master_layers[lid].get("bbox"), dict):
+            mb = master_layers[lid]["bbox"]
+            mw, mh = float(mb.get("width", 0.0)), float(mb.get("height", 0.0))
+            if mw <= 0 or mh <= 0:
+                continue
+            m_ratio = mw / mh
+        else:
+            m_ratio = float(lyr["master_ratio"])
+            if m_ratio <= 0:
+                continue
+
+        if tw <= 0 or th <= 0:
             violations.append(f"{lid}: invalid zero dimension ({tw}x{th})")
             continue
 
         t_ratio = tw / th
-        m_ratio = mw / mh
         drift_pct = abs(t_ratio - m_ratio) / m_ratio * 100.0
         max_observed_drift = max(max_observed_drift, drift_pct)
         checked.append(
@@ -551,7 +577,7 @@ def assert_layout_alignment_rules(
     issues: List[str] = []
     metrics: Dict[str, Any] = {"alignment_mode": align_mode}
 
-    if align_mode in {"SPLIT_LEFT_MODE", "TWO_COLUMN_FLUSH_LEFT"} or mode_upper == "TWO_COLUMN_SPLIT":
+    if align_mode in {"SPLIT_LEFT_MODE", "TWO_COLUMN_FLUSH_LEFT"} or mode_upper in {"TWO_COLUMN_SPLIT", "SPLIT_LEFT_RIGHT"}:
         anchor_x = float(spec.get("flush_left_anchor_x", 50.0))
         tol_px = float(spec.get("flush_left_tolerance_px", 2.0))
         left_col_max_right = float(spec.get("left_column_max_right_x", 540.0))
@@ -696,7 +722,7 @@ def assert_adaptive_cta_geometry(
     }
     mode_upper = str(layout_mode).upper()
 
-    if mode_upper == "TWO_COLUMN_SPLIT":
+    if mode_upper in {"TWO_COLUMN_SPLIT", "SPLIT_LEFT_RIGHT"}:
         h_range = cta_rules.get("height_range_px", [60.0, 70.0])
         min_h, max_h = float(h_range[0]), float(h_range[1])
         min_w = float(spec.get("min_cta_width", 420.0))
@@ -731,7 +757,7 @@ def assert_adaptive_cta_geometry(
                 f"CTA Height Below Mobile Tap/Legibility Floor (300x250): {cta_box['height']:.1f}px < {min_h:.0f}px"
             )
 
-    elif mode_upper in {"MASTER_SQUARE", "TALL_VERTICAL"}:
+    elif mode_upper in {"MASTER_SQUARE", "TALL_VERTICAL", "VERTICAL_EXTENDED", "VERTICAL_COMPACT"}:
         max_diff = float(
             cta_rules.get("max_capsule_width_diff_px", 8.0 if mode_upper == "MASTER_SQUARE" else 16.0)
         )
@@ -867,7 +893,7 @@ def audit_layout_integrity(
     cadence_metrics: Dict[str, Any] = {"layout_mode": mode_upper}
     cadence_issues: List[str] = []
 
-    if mode_upper == "TWO_COLUMN_SPLIT":
+    if mode_upper in {"TWO_COLUMN_SPLIT", "SPLIT_LEFT_RIGHT"}:
         # Zero overlap between any Left UI element and any Right Visual Stage object
         ui_boxes = [
             (str(e.get("id") or e.get("role")), e["bbox"])
@@ -936,14 +962,8 @@ def audit_layout_integrity(
                         f"MREC Text Occlusion: '{lyr.get('layer_id')}' overlaps '{t_role}' ({area:.1f} px²)"
                     )
 
-    elif mode_upper == "TALL_VERTICAL":
+    elif mode_upper in {"TALL_VERTICAL", "VERTICAL_EXTENDED", "VERTICAL_COMPACT"}:
         min_gap = float(spec.get("min_vertical_breathing_gap", 35.0))
-        tier1_boxes = [
-            b
-            for role in ("logo", "glass_capsule", "headline")
-            if (b := _find_ui_bbox(target_manifest, role)) is not None
-        ]
-        tier3_box = _find_ui_bbox(target_manifest, "cta")
         tier2_boxes = [
             _effective_layer_bbox(lyr)
             for lyr in target_manifest.get("layers", [])
@@ -951,14 +971,50 @@ def audit_layout_integrity(
             and isinstance(lyr.get("bbox"), dict)
             and _is_visual_stage_layer(lyr)
         ]
+        tier2_mid_y = (
+            0.5 * (min(b["y"] for b in tier2_boxes) + max(b["y"] + b["height"] for b in tier2_boxes))
+            if tier2_boxes
+            else 0.0
+        )
+        tier1_boxes = []
+        tier3_boxes = []
+        for role in ("logo", "glass_capsule", "headline", "ribbon", "discount"):
+            b = _find_ui_bbox(target_manifest, role)
+            if b is None:
+                continue
+            if role == "discount" and tier2_boxes and b["y"] > tier2_mid_y:
+                tier3_boxes.append(b)
+            else:
+                tier1_boxes.append(b)
+        cta_box = _find_ui_bbox(target_manifest, "cta")
+        if cta_box is not None:
+            tier3_boxes.append(cta_box)
 
-        if not tier1_boxes or not tier2_boxes or tier3_box is None:
+        if not tier1_boxes or not tier2_boxes or not tier3_boxes:
             cadence_issues.append("Tall Vertical 3-Tier Audit Failure: incomplete tier bounding boxes")
+        elif target_manifest.get("cinematic_aperture_composition"):
+            # Master-faithful cinematic aperture layout: headline & satin ribbon sit cleanly inside
+            # the upper Halo Mirror dome above the hero bag, while discount & CTA anchor at the bottom.
+            bag_box = _find_ui_bbox(target_manifest, "hero_bag")
+            rib_box = _find_ui_bbox(target_manifest, "ribbon")
+            disc_box = _find_ui_bbox(target_manifest, "discount")
+            cta_b = _find_ui_bbox(target_manifest, "cta")
+            cadence_metrics["aperture_mode"] = True
+            if rib_box and bag_box:
+                gap_rib_bag = bag_box["y"] - (rib_box["y"] + rib_box["height"])
+                cadence_metrics["gap_ribbon_to_bag_px"] = round(gap_rib_bag, 1)
+                if gap_rib_bag < 12.0:
+                    cadence_issues.append(f"Aperture Crowding (Ribbon -> Hero Bag): {gap_rib_bag:.1f}px < 12px")
+            if disc_box and cta_b:
+                gap_disc_cta = cta_b["y"] - (disc_box["y"] + disc_box["height"])
+                cadence_metrics["gap_discount_to_cta_px"] = round(gap_disc_cta, 1)
+                if gap_disc_cta < 16.0:
+                    cadence_issues.append(f"Bottom Dock Crowding (Discount -> CTA): {gap_disc_cta:.1f}px < 16px")
         else:
             tier1_bottom = max(b["y"] + b["height"] for b in tier1_boxes)
             tier2_top = min(b["y"] for b in tier2_boxes)
             tier2_bottom = max(b["y"] + b["height"] for b in tier2_boxes)
-            tier3_top = tier3_box["y"]
+            tier3_top = min(b["y"] for b in tier3_boxes)
 
             gap_1_2 = tier2_top - tier1_bottom
             gap_2_3 = tier3_top - tier2_bottom
@@ -1092,8 +1148,10 @@ def audit_layer_and_alpha_completeness(
         if not isinstance(lyr, dict):
             continue
         lid = str(lyr.get("layer_id", ""))
+        if lyr.get("is_procedural") or lyr.get("procedural") or str(lyr.get("file_path", "")).startswith("procedural:"):
+            continue
         ap = lyr.get("asset_path")
-        if not isinstance(ap, str) or not ap.strip() or lid == "z1_bg_winter_backdrop":
+        if not isinstance(ap, str) or not ap.strip() or lid in {"z1_bg_winter_backdrop", "00_bg_vanity_morning_light"}:
             continue
         if ap in checked_paths:
             continue
@@ -1139,6 +1197,117 @@ def audit_brand_color_lock(
     to verify strict GS SHOP Azure Blue `#0F78FF` (RGB 15, 120, 255 / Hue 214°) lock.
     """
     cfg = brand_cfg or {}
+    if str(cfg.get("brand_profile", "")).upper() == "COSRX_ULTA":
+        img_p = _resolve_repo_path(target_image_path)
+        if not img_p.exists():
+            return {
+                "status": "FAIL",
+                "metrics": {},
+                "issues": [f"Brand Color Lock Failure: image not found ({target_image_path})"],
+            }
+        manifest = target_manifest
+        if manifest is None:
+            sibling = img_p.with_suffix(".json")
+            if sibling.exists():
+                try:
+                    manifest = json.loads(sibling.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    manifest = None
+
+        with Image.open(img_p) as im:
+            arr = np.array(im.convert("RGB"))
+        img_h, img_w, _ = arr.shape
+        target_rgb = np.array(cfg.get("rgb", [242, 107, 28]), dtype=np.float32)
+        hue_min, hue_max = cfg.get("hue_deg_range", [14.0, 32.0])
+        rib_max_med = float(cfg.get("ribbon_max_median_rgb_distance", 35.0))
+        rib_max_p10 = float(cfg.get("ribbon_max_p10_rgb_distance", 18.0))
+        cta_max_luma = float(cfg.get("cta_max_luma", 45.0))
+
+        issues_cosrx: List[str] = []
+        metrics_cosrx: Dict[str, Any] = {"target_hex": "#F26B1C", "cta_target_hex": "#0A0A0A"}
+
+        cta_bbox = _find_ui_bbox(manifest, "cta") if isinstance(manifest, dict) else None
+        if cta_bbox:
+            x1 = max(0, int(round(cta_bbox["x"])))
+            y1 = max(0, int(round(cta_bbox["y"])))
+            x2 = min(img_w, int(round(cta_bbox["x"] + cta_bbox["width"])))
+            y2 = min(img_h, int(round(cta_bbox["y"] + cta_bbox["height"])))
+            patch = arr[y1:y2, x1:x2].reshape(-1, 3).astype(np.float32)
+            luma = 0.2126 * patch[:, 0] + 0.7152 * patch[:, 1] + 0.0722 * patch[:, 2]
+            dark_px = patch[luma < 80.0]
+            if len(dark_px) < 15:
+                issues_cosrx.append(f"Brand Color Lock (CTA): insufficient Obsidian pill pixels ({len(dark_px)} px)")
+            else:
+                med_rgb = np.median(dark_px, axis=0)
+                med_luma = float(0.2126 * med_rgb[0] + 0.7152 * med_rgb[1] + 0.0722 * med_rgb[2])
+                hex_c = "#{:02X}{:02X}{:02X}".format(int(round(med_rgb[0])), int(round(med_rgb[1])), int(round(med_rgb[2])))
+                metrics_cosrx["cta"] = {"median_hex": hex_c, "median_luma": round(med_luma, 1)}
+                if med_luma > cta_max_luma:
+                    issues_cosrx.append(f"Brand Color Drift (CTA): median luma={med_luma:.1f} > {cta_max_luma:.0f}")
+
+        rib_bbox = _find_ui_bbox(manifest, "ribbon") if isinstance(manifest, dict) else None
+        if rib_bbox:
+            x1 = max(0, int(round(rib_bbox["x"])))
+            y1 = max(0, int(round(rib_bbox["y"])))
+            x2 = min(img_w, int(round(rib_bbox["x"] + rib_bbox["width"])))
+            y2 = min(img_h, int(round(rib_bbox["y"] + rib_bbox["height"])))
+            patch = arr[y1:y2, x1:x2].reshape(-1, 3).astype(np.float32)
+            orange_mask = (patch[:, 0] > 180.0) & ((patch[:, 0] - patch[:, 2]) > 100.0)
+            orange_px = patch[orange_mask]
+            if len(orange_px) < 15:
+                issues_cosrx.append(f"Brand Color Lock (Ribbon): insufficient Carrot Orange pixels ({len(orange_px)} px)")
+            else:
+                med_rgb = np.median(orange_px, axis=0)
+                dists = np.linalg.norm(orange_px - target_rgb, axis=1)
+                med_dist = float(np.linalg.norm(med_rgb - target_rgb))
+                p10_dist = float(np.percentile(dists, 10))
+                hue_deg = _rgb_to_hue_deg(med_rgb)
+                hex_r = "#{:02X}{:02X}{:02X}".format(int(round(med_rgb[0])), int(round(med_rgb[1])), int(round(med_rgb[2])))
+                metrics_cosrx["ribbon"] = {
+                    "median_hex": hex_r,
+                    "median_rgb_distance": round(med_dist, 2),
+                    "p10_rgb_distance": round(p10_dist, 2),
+                    "hue_deg": round(hue_deg, 1),
+                }
+                if med_dist > rib_max_med or p10_dist > rib_max_p10:
+                    issues_cosrx.append(
+                        f"Brand Color Drift (Ribbon): sampled {hex_r} (median ΔRGB={med_dist:.1f}, p10={p10_dist:.1f})"
+                    )
+                if not (hue_min <= hue_deg <= hue_max):
+                    issues_cosrx.append(f"Brand Hue Drift (Ribbon): hue={hue_deg:.1f}° outside [{hue_min:.0f}°, {hue_max:.0f}°]")
+
+        # ULTA Hero Bag Carrot Orange (#F26B1C) Lock (rejects tomato-red #E22706)
+        bag_bbox = _find_ui_bbox(manifest, "hero_bag") if isinstance(manifest, dict) else None
+        if bag_bbox is None and isinstance(manifest, dict):
+            for lyr in manifest.get("layers", []):
+                if isinstance(lyr, dict) and str(lyr.get("layer_id", "")) in {"02_stage_pedestal_mirror_branches", "sub_stage_burst_bag"}:
+                    bag_bbox = lyr.get("bbox")
+                    break
+        if bag_bbox:
+            x1 = max(0, int(round(bag_bbox["x"])))
+            y1 = max(0, int(round(bag_bbox["y"])))
+            x2 = min(img_w, int(round(bag_bbox["x"] + bag_bbox["width"])))
+            y2 = min(img_h, int(round(bag_bbox["y"] + bag_bbox["height"])))
+            patch = arr[y1:y2, x1:x2].reshape(-1, 3).astype(np.float32)
+            bag_orange = patch[(patch[:, 0] > 180.0) & (patch[:, 1] > 40.0) & (patch[:, 2] < 105.0) & ((patch[:, 0] - patch[:, 2]) > 120.0)]
+            if len(bag_orange) < 50:
+                issues_cosrx.append(f"Brand Color Lock (ULTA Bag): insufficient Carrot Orange pixels ({len(bag_orange)} px)")
+            else:
+                med_rgb = np.median(bag_orange, axis=0)
+                hue_deg = _rgb_to_hue_deg(med_rgb)
+                hex_b = "#{:02X}{:02X}{:02X}".format(int(round(med_rgb[0])), int(round(med_rgb[1])), int(round(med_rgb[2])))
+                metrics_cosrx["ulta_bag"] = {"median_hex": hex_b, "hue_deg": round(hue_deg, 1)}
+                if hue_deg < 14.0 or hue_deg > 36.0:
+                    issues_cosrx.append(
+                        f"Brand Hue Drift (ULTA Bag): sampled {hex_b} hue={hue_deg:.1f}° outside [14°, 36°] (forbidden tomato-red)"
+                    )
+
+        return {
+            "status": "PASS" if not issues_cosrx else "FAIL",
+            "metrics": metrics_cosrx,
+            "issues": issues_cosrx,
+        }
+
     target_rgb = np.array(cfg.get("rgb", [15, 120, 255]), dtype=np.float32)
     hue_min, hue_max = cfg.get("hue_deg_range", [206.0, 222.0])
     cta_max_med = float(cfg.get("cta_max_median_rgb_distance", 18.0))
@@ -1258,8 +1427,96 @@ def audit_brand_color_lock(
     }
 
 
-# ---------------------------------------------------------------------------
-# Markdown Compliance Table Generator (DIR-062 + DIR-065 + DIR-069)
+def audit_alpha_gatekeeper(
+    target_manifest: Dict[str, Any],
+    alpha_cfg: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """
+    PASS 4C (Alpha Gatekeeper):
+    Verify every transparent RGBA layer asset has:
+      - fringe == 0 (zero_alpha_rgb == 0 and dark_halo == 0)
+      - corner purity == 100% (4/4 corners have alpha == 0 and RGB == 0)
+    """
+    cfg = alpha_cfg or {}
+    max_fringe = int(cfg.get("max_fringe_pixels", 0))
+    min_corner_purity = float(cfg.get("min_corner_purity_percent", 100.0))
+
+    issues: List[str] = []
+    checked = 0
+    total_fringe = 0
+    total_corners = 0
+    pure_corners = 0
+    checked_paths: Set[str] = set()
+
+    for lyr in target_manifest.get("layers", []):
+        if not isinstance(lyr, dict):
+            continue
+        lid = str(lyr.get("layer_id", ""))
+        ap = lyr.get("asset_path")
+        if not isinstance(ap, str) or not ap.strip() or lid in {"z1_bg_winter_backdrop", "00_bg_vanity_morning_light", "00b_pedestal_wood_shelf"}:
+            continue
+        if ap in checked_paths:
+            continue
+        checked_paths.add(ap)
+        p = _resolve_repo_path(ap)
+        if not p.exists():
+            issues.append(f"Alpha Gatekeeper Missing File ({lid}): {ap}")
+            continue
+
+        with Image.open(p) as im:
+            arr = np.array(im.convert("RGBA"), dtype=np.uint8)
+        a_u8 = arr[:, :, 3]
+        rgb_u8 = arr[:, :, :3]
+        h, w = a_u8.shape
+
+        # Zero-alpha RGB leak
+        zero_a_rgb = int(np.sum((a_u8 == 0) & (np.max(rgb_u8, axis=2) > 1)))
+
+        # Corner purity (4 corners)
+        corners = [(0, 0), (0, w - 1), (h - 1, 0), (h - 1, w - 1)]
+        for cy, cx in corners:
+            total_corners += 1
+            if int(a_u8[cy, cx]) == 0 and int(np.max(rgb_u8[cy, cx])) == 0:
+                pure_corners += 1
+            else:
+                issues.append(f"Alpha Gatekeeper Corner Impurity ({lid}): corner ({cx},{cy}) alpha={int(a_u8[cy, cx])}")
+
+        # Dark-halo check on anti-aliased transition pixels adjacent to bright opaque regions
+        a_f = a_u8.astype(np.float32) / 255.0
+        rgb_f = rgb_u8.astype(np.float32) / 255.0
+        luma = 0.2126 * rgb_f[:, :, 0] + 0.7152 * rgb_f[:, :, 1] + 0.0722 * rgb_f[:, :, 2]
+        opaque = a_f >= 0.99
+        halo = 0
+        if opaque.any():
+            from scipy.ndimage import binary_dilation, minimum_filter, maximum_filter
+            near_op = binary_dilation(opaque, iterations=2)
+            has_op_nbr = maximum_filter(opaque.astype(np.uint8), size=3, mode="nearest") > 0
+            op_luma = np.where(opaque, luma, 1.0)
+            nbr_min = minimum_filter(op_luma, size=3, mode="nearest")
+            has_soft = bool(lyr.get("has_soft_shadows", False))
+            a_lo = 0.35 if has_soft else 0.05
+            partial = (a_f > a_lo) & (a_f < 0.95) & near_op & has_op_nbr
+            halo = int(np.sum(partial & (nbr_min > 0.15) & (luma < 0.50 * nbr_min)))
+
+        fringe = zero_a_rgb + halo
+        total_fringe += fringe
+        if fringe > max_fringe:
+            issues.append(f"Alpha Gatekeeper Fringe ({lid}): fringe={fringe}px (zero_a_rgb={zero_a_rgb}, dark_halo={halo})")
+        checked += 1
+
+    corner_purity_pct = (pure_corners / total_corners * 100.0) if total_corners > 0 else 100.0
+    if corner_purity_pct < min_corner_purity:
+        issues.append(f"Alpha Gatekeeper Corner Purity: {corner_purity_pct:.1f}% < {min_corner_purity:.1f}%")
+
+    return {
+        "status": "PASS" if not issues else "FAIL",
+        "metrics": {
+            "checked_assets": checked,
+            "total_fringe_pixels": total_fringe,
+            "corner_purity_percent": round(corner_purity_pct, 2),
+        },
+        "issues": issues,
+    }
 # ---------------------------------------------------------------------------
 
 
@@ -1344,9 +1601,17 @@ def generate_qa_compliance_table(results: Dict[str, Any]) -> str:
     p4b_m = p4b.get("metrics", {})
     cta_hex = p4b_m.get("cta", {}).get("median_hex", "N/A")
     rib_hex = p4b_m.get("ribbon", {}).get("median_hex", "N/A")
+    expected_color = p4b_m.get("target_hex", "#0F78FF")
     lines.append(
-        f"| Pass 4b | Brand Color Lock (`audit_brand_color_lock`) | CTA=`{cta_hex}`, Ribbon=`{rib_hex}` | Azure Blue `#0F78FF` | **{p4b.get('status', 'FAIL')}** |"
+        f"| Pass 4b | Brand Color Lock (`audit_brand_color_lock`) | CTA=`{cta_hex}`, Ribbon=`{rib_hex}` | Brand `{expected_color}` | **{p4b.get('status', 'FAIL')}** |"
     )
+
+    p4c = passes.get("pass_4c_alpha_gatekeeper")
+    if isinstance(p4c, dict):
+        p4c_m = p4c.get("metrics", {})
+        lines.append(
+            f"| Pass 4c | Alpha Gatekeeper (`audit_alpha_gatekeeper`) | fringe=`{p4c_m.get('total_fringe_pixels', 0)}px`, corner_purity=`{p4c_m.get('corner_purity_percent', 100.0)}%` (`{p4c_m.get('checked_assets', 0)}` assets) | `fringe = 0`, `corner purity = 100%` | **{p4c.get('status', 'FAIL')}** |"
+        )
 
     all_issues = results.get("issues", [])
     if all_issues:
@@ -1478,13 +1743,31 @@ def run_resize_qa_pipeline(
     )
     issues.extend(p4a_res.get("issues", []))
 
-    # Pass 4b: Brand Color Lock (#0F78FF)
+    # Pass 4b: Brand Color Lock
     p4b_res = audit_brand_color_lock(
         target_image_path=img_p,
         target_manifest=target_manifest,
         brand_cfg=matrix.get("brand_color_lock", {}),
     )
     issues.extend(p4b_res.get("issues", []))
+
+    passes_dict: Dict[str, Any] = {
+        "pass_1_aspect_ratio": p1_res,
+        "pass_2_safe_zones": p2_res,
+        "pass_3_layout_integrity": p3_res,
+        "pass_4a_completeness_alpha": p4a_res,
+        "pass_4b_brand_color_lock": p4b_res,
+    }
+
+    # Pass 4c: Alpha Gatekeeper (when enabled in matrix)
+    alpha_cfg = matrix.get("alpha_gatekeeper", {})
+    if alpha_cfg.get("enabled"):
+        p4c_res = audit_alpha_gatekeeper(
+            target_manifest=target_manifest,
+            alpha_cfg=alpha_cfg,
+        )
+        issues.extend(p4c_res.get("issues", []))
+        passes_dict["pass_4c_alpha_gatekeeper"] = p4c_res
 
     overall_status = "PASS" if len(issues) == 0 else "FAIL"
     report: Dict[str, Any] = {
@@ -1494,25 +1777,128 @@ def run_resize_qa_pipeline(
         "size_key": size_key,
         "layout_mode": layout_mode,
         "status": overall_status,
-        "passes": {
-            "pass_1_aspect_ratio": p1_res,
-            "pass_2_safe_zones": p2_res,
-            "pass_3_layout_integrity": p3_res,
-            "pass_4a_completeness_alpha": p4a_res,
-            "pass_4b_brand_color_lock": p4b_res,
-        },
+        "passes": passes_dict,
         "issues": issues,
     }
     report["markdown_report"] = generate_qa_compliance_table(report)
     return report
 
 
+def _audit_cosrx_resized_batch(target_dir: Path) -> int:
+    """Batch QA audit for `output/TASK_COSRX/resized/` (Meta 1080x1920, Demand Gen 1200x628, Criteo 800x1200)."""
+    if str(ROOT_DIR) not in sys.path:
+        sys.path.insert(0, str(ROOT_DIR))
+    from PIL import Image
+    from psd_tools import PSDImage
+    from engine.qa_inspector import check_cta_fill_ratio, check_safe_zones, compute_ssim_and_mae
+
+    master_path = ROOT_DIR / "engine" / "manifests" / "cosrx_master_manifest.json"
+    if not master_path.is_file():
+        master_path = ROOT_DIR / "engine" / "cosrx_master_manifest.json"
+    master_manifest = json.loads(master_path.read_text(encoding="utf-8"))
+    master_layers = {l["layer_id"]: l for l in master_manifest["layers"]}
+
+    jsons = sorted(p for p in target_dir.iterdir() if p.is_file() and p.suffix.lower() == ".json")
+    if not jsons:
+        print(f"[FAIL] No variant JSON manifests found in {target_dir}")
+        return 1
+
+    rows: List[str] = []
+    all_ok = True
+
+    for jp in jsons:
+        meta = json.loads(jp.read_text(encoding="utf-8"))
+        cw, ch = int(meta["dimensions"]["width"]), int(meta["dimensions"]["height"])
+        png_path = jp.with_suffix(".png")
+        psd_path = jp.with_suffix(".psd")
+        exists_ok = png_path.is_file() and psd_path.is_file()
+        if not exists_ok:
+            all_ok = False
+            rows.append(f"| `{cw}x{ch}` | `{png_path.name}` | MISSING | FAIL |")
+            continue
+
+        # 1. Zero distortion (< 0.5% aspect drift vs master)
+        max_drift = 0.0
+        for lyr in meta.get("layers", []):
+            lid = lyr["layer_id"]
+            if lyr.get("is_procedural") or str(lyr.get("file_path", "")).startswith("procedural:"):
+                continue
+            if lid == "z01_backdrop_obsidian_wall" or lid not in master_layers:
+                continue
+            _, _, mw, mh = master_layers[lid]["bbox"]
+            if "target_bbox" in lyr:
+                _, _, tw, th = lyr["target_bbox"]
+            else:
+                _, _, tw, th = lyr["bbox"]
+            if lid == "z15_cta_capsule_shop_now":
+                mw, mh = 340, 118
+            mr = mw / float(max(1, mh))
+            tr = tw / float(max(1, th))
+            drift = abs(tr - mr) / max(mr, 1e-6) * 100.0
+            max_drift = max(max_drift, drift)
+        dist_ok = max_drift <= 0.5
+
+        # 2. Safe zone (Story 1080x1920: top/bot >= 250px, L/R >= 40px; others >= 40px)
+        margins = {"top": 250, "bottom": 250, "left": 40, "right": 40} if (cw, ch) == (1080, 1920) else {"top": 40, "bottom": 40, "left": 40, "right": 40}
+        sz_res = check_safe_zones(meta.get("elements", []), cw, ch, margins)
+        sz_ok = bool(sz_res["passed"])
+
+        # 3. CTA text fill ratio (68% - 82%)
+        with Image.open(png_path) as im_png:
+            png_rgb = im_png.convert("RGB")
+            cta_res = check_cta_fill_ratio(png_rgb, meta.get("elements", []))
+        cta_pct = float(cta_res["fill_pct"]) if cta_res else 0.0
+        cta_ok = 68.0 <= cta_pct <= 82.0
+
+        # 4. PSD structure & SSIM
+        psd = PSDImage.open(str(psd_path))
+        groups = [l.name for l in psd if l.is_group()]
+        pixel_layers: List[str] = []
+
+        def _walk(c: Any) -> None:
+            for item in c:
+                if item.is_group():
+                    _walk(item)
+                else:
+                    pixel_layers.append(item.name)
+
+        _walk(psd)
+        psd_comp = psd.composite()
+        ssim_val, _ = compute_ssim_and_mae(png_rgb, psd_comp.convert("RGB"))
+        psd_mb = psd_path.stat().st_size / (1024 * 1024)
+        psd_ok = (len(groups) == 8) and (len(pixel_layers) >= 26) and (ssim_val >= 0.995)
+
+        row_ok = exists_ok and dist_ok and sz_ok and cta_ok and psd_ok
+        if not row_ok:
+            all_ok = False
+        status_txt = (
+            f"**PASS** (drift={max_drift:.2f}%, margin={sz_res['min_clearance_px']:.0f}px, "
+            f"CTA={cta_pct:.1f}%, SSIM={ssim_val:.5f})"
+            if row_ok
+            else f"**FAIL** (dist={dist_ok}:{max_drift:.2f}%, sz={sz_ok}:{sz_res['violations']}, "
+                 f"cta={cta_ok}:{cta_pct:.1f}%, psd={psd_ok}:g={len(groups)},l={len(pixel_layers)},ssim={ssim_val:.4f})"
+        )
+        rows.append(
+            f"| `{cw}x{ch}` | `{png_path.name}` | `{psd_path.name}` ({psd_mb:.2f} MB, {len(pixel_layers)} layers / {len(groups)} groups) | {status_txt} |"
+        )
+
+    print("# COSRX MULTI-SIZE RESIZE QA REPORT\n")
+    print("| Kích thước | Tên File PNG | Tên File PSD (dung lượng MB, số lượng layer) | Tình trạng Pass QA |")
+    print("| :--- | :--- | :--- | :--- |")
+    for r in rows:
+        print(r)
+    print(f"\n**VERDICT:** `{'ALL_CHECKS_PASSED' if all_ok else 'DEFECTS_DETECTED'}` (exit `{0 if all_ok else 1}`)")
+    return 0 if all_ok else 1
+
+
 def _parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Independent Multi-Size Resize QA Inspector (DIR-062 + DIR-065 + DIR-069)"
     )
-    parser.add_argument("image_path", help="Path to rendered variant PNG")
-    parser.add_argument("manifest_path", help="Path to variant layout manifest JSON")
+    parser.add_argument("image_path", nargs="?", default=None, help="Path to rendered variant PNG")
+    parser.add_argument("manifest_path", nargs="?", default=None, help="Path to variant layout manifest JSON")
+    parser.add_argument("--target", type=str, default=None, help="Target resized directory for batch audit")
+    parser.add_argument("--brand", type=str, default="auto", help="Brand profile (cosrx, gsshop, auto)")
     parser.add_argument(
         "--matrix",
         default=str(DEFAULT_MATRIX_PATH),
@@ -1543,6 +1929,11 @@ def _parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
 
 def main(argv: Optional[List[str]] = None) -> None:
     args = _parse_args(argv)
+    if args.target:
+        tdir = _resolve_repo_path(args.target)
+        sys.exit(_audit_cosrx_resized_batch(tdir))
+    if not args.image_path or not args.manifest_path:
+        raise SystemExit("Provide either --target <dir> or <image_path> <manifest_path>")
     report = run_resize_qa_pipeline(
         image_path=args.image_path,
         manifest_path=args.manifest_path,

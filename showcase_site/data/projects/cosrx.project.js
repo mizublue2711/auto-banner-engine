@@ -38,22 +38,28 @@ export const cosrxProject = {
     enableThreeJs: false,
     hotspots: [
       {
-        id: "pin-product-burst",
-        coords: { x: 52, y: 58 },
+        id: "pin-stage",
+        index: "01",
+        coords: { x: 52, y: 56 },
         titleKey: "cosrx.hotspot_stage_title",
-        descKey: "cosrx.hotspot_stage_desc"
+        descKey: "cosrx.hotspot_stage_desc",
+        cutoutImage: "./assets/cutouts/corsx/01_complete-stage-composer.png"
       },
       {
         id: "pin-headline-chrome",
+        index: "02",
         coords: { x: 50, y: 22 },
         titleKey: "cosrx.hotspot_headline_title",
-        descKey: "cosrx.hotspot_headline_desc"
+        descKey: "cosrx.hotspot_headline_desc",
+        cutoutImage: "./assets/cutouts/corsx/02_3d-liquid-chrome-headline.png"
       },
       {
         id: "pin-conversion-dock",
-        coords: { x: 50, y: 88 },
+        index: "03",
+        coords: { x: 50, y: 84 },
         titleKey: "cosrx.hotspot_cta_title",
-        descKey: "cosrx.hotspot_cta_desc"
+        descKey: "cosrx.hotspot_cta_desc",
+        cutoutImage: "./assets/cutouts/corsx/03_multi-layered-floating-product-burst.png"
       }
     ]
   },

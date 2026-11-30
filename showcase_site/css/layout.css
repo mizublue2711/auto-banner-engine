@@ -29,7 +29,7 @@ body.blueprint-canvas {
   background-size: 24px 24px;
   color: var(--text-laser-white);
   overflow-x: hidden;
-  padding-top: var(--hud-height);
+  padding-top: 0;
 }
 
 a {
@@ -130,30 +130,184 @@ img {
   letter-spacing: 0.08em;
 }
 
-/* --------------------------------------------------------------------------
-   Global HUD Header (Fixed Top)
-   -------------------------------------------------------------------------- */
-.hud-header {
-  position: fixed;
+/* ==========================================================================
+   UNIFIED CYBERNETIC HEADER NAVIGATION
+   ========================================================================== */
+.cyber-header {
+  position: sticky;
   top: 0;
   left: 0;
-  right: 0;
-  height: var(--hud-height);
+  width: 100%;
+  height: 64px;
+  background: rgba(5, 5, 10, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #222536;
   z-index: 1000;
-  background-color: var(--surface-hud-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--hairline-border);
+  display: flex;
+  align-items: center;
 }
 
-.hud-inner {
-  height: 100%;
+.cyber-header-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 
+/* 1. Brand Identity */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #F4F4F6;
+  white-space: nowrap;
+}
+
+.system-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00FF66;
+  box-shadow: 0 0 10px #00FF66;
+  display: inline-block;
+}
+
+.brand-version {
+  color: #64748B;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* 2. Project Tabs Segmented Capsule */
+.project-tabs-capsule {
+  display: flex;
+  align-items: center;
+  background: #0D0D14;
+  border: 1px solid #222536;
+  border-radius: 160px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.project-tab-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #94A3B8;
+  padding: 8px 16px;
+  border-radius: 160px;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.project-tab-btn:hover {
+  color: #F4F4F6;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.project-tab-btn.active {
+  color: #05050A;
+  background: #00E5FF;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+  font-weight: 700;
+}
+
+/* 3. Header Action Tools (Right) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Language Switcher Pill */
+.lang-switcher-pill {
+  display: flex;
+  background: #0D0D14;
+  border: 1px solid #222536;
+  border-radius: 160px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #64748B;
+  padding: 6px 12px;
+  border-radius: 160px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: #F4F4F6;
+}
+
+.lang-btn.active {
+  background: #1E293B;
+  color: #00E5FF;
+  font-weight: 700;
+}
+
+/* Header Download CTA Button */
+.header-cta-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(13, 13, 20, 0.9);
+  border: 1px solid #222536;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #F4F4F6;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.header-cta-btn:hover {
+  border-color: #00E5FF;
+  color: #00E5FF;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+}
+
+.cta-arrow {
+  color: #00E5FF;
+  font-weight: 900;
+}
+
+/* Responsive Hide for Mobile Viewports */
+@media (max-width: 900px) {
+  .project-tabs-capsule {
+    overflow-x: auto;
+    max-width: 50vw;
+  }
+  .brand-version {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Legacy HUD Brand & Beacon (Footer Reference)
+   -------------------------------------------------------------------------- */
 .hud-brand {
   display: inline-flex;
   align-items: center;
@@ -185,54 +339,6 @@ img {
     opacity: 0.55;
     transform: scale(0.88);
   }
-}
-
-.hud-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.ghost-nav-link {
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  font-family: var(--font-mono);
-  font-size: var(--text-mono-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted-gray);
-  transition: color 160ms var(--ease-cyber), border-color 160ms var(--ease-cyber), background-color 160ms var(--ease-cyber);
-}
-
-.ghost-nav-link:hover,
-.ghost-nav-link:focus-visible {
-  color: var(--text-laser-white);
-  border-color: var(--accent-cyan);
-  background-color: var(--surface-mist);
-}
-
-.hud-cta-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 16px;
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-mist);
-  border: 1px solid var(--hairline-border);
-  font-family: var(--font-mono);
-  font-size: var(--text-mono-xs);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-laser-white);
-  transition: border-color 160ms var(--ease-cyber), color 160ms var(--ease-cyber), box-shadow 160ms var(--ease-cyber);
-}
-
-.hud-cta-download:hover {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-  box-shadow: 0 0 12px var(--cyan-glow);
 }
 
 /* --------------------------------------------------------------------------
@@ -1318,59 +1424,8 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   STEP 05: Trilingual Language Switcher Pill & i18n Transition
+   STEP 05: i18n Transition
    -------------------------------------------------------------------------- */
-.hud-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.lang-switcher-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 8px;
-  background-color: #0D0D14;
-  border: 1px solid #222536;
-}
-
-.lang-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text-muted-gray);
-  transition: color 0.18s ease, background-color 0.18s ease;
-}
-
-.lang-btn:hover {
-  color: #F4F4F6;
-}
-
-.lang-btn.active {
-  color: #F4F4F6;
-  background-color: rgba(0, 229, 255, 0.08);
-}
-
-.lang-btn.active::before {
-  content: '';
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: #00E5FF;
-  box-shadow: 0 0 6px #00E5FF;
-}
-
 [data-i18n] {
   transition: opacity 0.16s ease;
 }

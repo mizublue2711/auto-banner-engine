@@ -1169,6 +1169,15 @@ function ensureDeepZoomModal(manifest) {
       openDeepZoomModal(manifest, optionId);
       return;
     }
+    const cutoutTrigger = event.target.closest('[data-open-cutout-modal]');
+    if (cutoutTrigger) {
+      const cutoutImg = cutoutTrigger.getAttribute('data-open-cutout-modal');
+      const title = cutoutTrigger.getAttribute('data-cutout-title') || '';
+      const desc = cutoutTrigger.getAttribute('data-cutout-desc') || '';
+      const badge = cutoutTrigger.getAttribute('data-cutout-badge') || '';
+      openHotspotCutoutModal(cutoutImg, title, desc, badge);
+      return;
+    }
     if (event.target.matches('#meritz-deep-zoom-modal') || event.target.closest('[data-close-zoom]')) {
       closeShowcaseModal(modal);
     }
@@ -1180,6 +1189,67 @@ function ensureDeepZoomModal(manifest) {
     }
   });
 }
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function openHotspotCutoutModal(cutoutImage, title, desc, badge) {
+  const modal = document.getElementById('meritz-deep-zoom-modal');
+  if (!modal || !cutoutImage) return;
+  const project = currentProject || PROJECTS_REGISTRY.cosrx;
+
+  AppState.modalZoomMagnified = false;
+  if (AppState.heroStage && typeof AppState.heroStage.pause === 'function') {
+    AppState.heroStage.pause();
+  }
+
+  const projectTitle = project.brandName || project.id || 'CAMPAIGN';
+  const badgeLabel = badge ? `PIN // ${badge}` : 'HOTSPOT DETAIL';
+
+  modal.innerHTML = `
+    <div class="cyber-modal-dialog">
+      <div class="cyber-modal-header">
+        <span id="cutout-modal-title">${escapeHtml(projectTitle)} // ${escapeHtml(title ? title.toUpperCase() : 'CUTOUT INSPECTION')}${badge ? ` [${badgeLabel}]` : ''}</span>
+        <div class="modal-header-actions">
+          <button type="button" class="cyber-btn" data-close-zoom="true">
+            <span>[ ESC // CLOSE ]</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cyber-modal-body">
+        <div id="deep-zoom-stage" class="deep-zoom-stage" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center, rgba(30,35,45,0.85) 0%, rgba(10,12,18,0.98) 100%);padding:24px;overflow:auto;min-height:360px;">
+          <img src="${escapeHtml(cutoutImage)}" alt="${escapeHtml(title || 'Cutout detail')}" style="max-width:100%;max-height:75vh;object-fit:contain;filter:drop-shadow(0 20px 35px rgba(0,0,0,0.75));border-radius:6px;" />
+        </div>
+
+        <div class="deep-zoom-sidebar">
+          <div>
+            <span class="zone-eyebrow">${escapeHtml(projectTitle)} // ${escapeHtml(badgeLabel)}</span>
+            <h3 class="zone-title" style="font-size:22px;margin-bottom:10px;">${escapeHtml(title || '')}</h3>
+            <p class="meritz-art-direction">${escapeHtml(desc || '')}</p>
+          </div>
+          <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;">
+            <a href="${escapeHtml(cutoutImage)}" target="_blank" rel="noopener noreferrer" class="cyber-btn emerald-toggle is-active" style="display:inline-block;text-align:center;text-decoration:none;">
+              <span>VIEW FULL RESOLUTION</span>
+            </a>
+            <button type="button" class="cyber-btn" data-close-zoom="true">
+              <span>RETURN TO STAGE</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  modal.classList.add('is-open');
+}
+
 
 function openDeepZoomModal(manifest, optionId) {
   const modal = document.getElementById('meritz-deep-zoom-modal');
@@ -1943,7 +2013,10 @@ function renderZoneManifestEngine(manifest, locale) {
  * Zone 06: Footer Deliverables Dock
  */
 function renderDeliverablesDock(manifest, locale) {
-  const dockContainer = document.querySelector('#deliverables-dock .shell-container');
+  const dockContainer =
+    document.querySelector('#zone-download') ||
+    document.querySelector('#deliverables-dock .shell-container') ||
+    document.querySelector('.download-center');
   if (!dockContainer) return;
 
   const task1 = manifest.tasks.task1_xexymix;
@@ -2041,6 +2114,99 @@ function renderDeliverablesDock(manifest, locale) {
       </div>
     </div>
   `;
+
+  window.originalDownloadCenterHTML = dockContainer.innerHTML;
+}
+
+function renderDynamicDownloadCenter(project) {
+  const downloadSection =
+    document.querySelector('#zone-download') ||
+    document.querySelector('.download-center') ||
+    document.querySelector('#deliverables-dock .shell-container');
+  if (!downloadSection) return;
+
+  if (project.id === 'gsshop' || project.id === 'cosrx') {
+    const isGs = project.id === 'gsshop';
+    const r2Url = isGs
+      ? 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/TASK_GSSHOP.zip'
+      : 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/TASK_COSRX.zip';
+    const zipName = isGs ? 'TASK_GSSHOP.zip' : 'TASK_COSRX.zip';
+
+    const headerTitle = isGs
+      ? (AppState.lang === 'ko' ? 'GS SHOP WINTER LIVE 제작물' : 'GS SHOP WINTER LIVE DELIVERABLES')
+      : (AppState.lang === 'ko' ? 'COSRX × ULTA BLACK FRIDAY 제작물' : 'COSRX × ULTA BLACK FRIDAY DELIVERABLES');
+
+    const headerDesc = isGs
+      ? (AppState.lang === 'ko'
+          ? '디지털 디스플레이 배너 4종 및 마스터 PSD. Cloudflare R2 초고속 클라우드 저장소.'
+          : AppState.lang === 'vi'
+            ? 'Trọn bộ 4 kích thước Digital Display Banners & File Master PSD nguyên gốc phân tầng. Lưu trữ đám mây Cloudflare R2 tốc độ cao.'
+            : 'Complete 4-size Digital Display Banners & layered Master PSD. Cloudflare R2 high-speed storage.')
+      : (AppState.lang === 'ko'
+          ? '미국 규격 4종 배너 및 8개 그룹 마스터 PSD. Cloudflare R2 초고속 클라우드 저장소.'
+          : AppState.lang === 'vi'
+            ? 'Bộ ấn phẩm 4 kích thước chuẩn US & Master PSD 8 nhóm Sandwich Depth. Lưu trữ đám mây Cloudflare R2 tốc độ cao.'
+            : 'US-standard 4-size Banner Suite & 8-Group Sandwich Depth Master PSD. Cloudflare R2 high-speed storage.');
+
+    const card1Eyebrow = AppState.lang === 'ko' ? '프로덕션 마스터 패키지' : 'PRODUCTION MASTER PACKAGE';
+    const card1Title = AppState.lang === 'ko' ? '전체 디자인 파일 (.ZIP)' : (AppState.lang === 'vi' ? 'TRỌN BỘ FILE THIẾT KẾ (.ZIP)' : 'FULL DESIGN SUITE (.ZIP)');
+    const card1Desc = AppState.lang === 'ko'
+      ? '고해상도 레이어드 Master PSD 원본, 4종 규격 고화질 PNG 배너 및 상세 스펙 가이드 포함.'
+      : AppState.lang === 'vi'
+        ? 'Bao gồm đầy đủ file Master PSD nguyên bản nhiều lớp phân giải cao, 4 kích thước banner PNG sắc nét và bộ thông số kỹ thuật.'
+        : 'Includes full multi-layered high-resolution Master PSD, 4 sharp PNG banners, and technical specifications.';
+
+    const card1Btn = AppState.lang === 'ko'
+      ? `전체 다운로드 (${zipName})`
+      : (AppState.lang === 'vi' ? `TẢI TRỌN BỘ (${zipName})` : `DOWNLOAD ALL (${zipName})`);
+
+    const card2Eyebrow = AppState.lang === 'ko' ? '디지털 광고 배너 스위트' : 'DIGITAL AD BANNER SUITE';
+    const card2Title = AppState.lang === 'ko' ? '규격별 완제품 배너' : (AppState.lang === 'vi' ? 'CÁC KÍCH THƯỚC THÀNH PHẨM' : 'PRODUCTION PLACEMENTS');
+
+    const placementRows = (project.placements || []).map((p) => `
+      <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 6px;">
+        <span style="color: #E2E8F0; font-size: 13px;">${p.label} (${p.width}×${p.height})</span>
+        <a href="${resolveAssetPath(p.staticUrl)}" download style="color: ${project.theme.primaryColor}; font-size: 12px; font-weight: 600; text-decoration: none;">PNG &darr;</a>
+      </div>
+    `).join('');
+
+    downloadSection.innerHTML = `
+      <div class="download-center-header" style="margin-bottom: 24px;">
+        <div class="section-tag" style="color: ${project.theme.primaryColor}; font-weight: 700; margin-bottom: 8px;">
+          ● DOWNLOAD CENTER // ${headerTitle}
+        </div>
+        <p style="color: #94A3B8; font-size: 14px;">
+          ${headerDesc}
+        </p>
+      </div>
+
+      <div class="download-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+        <div class="download-card" style="background: rgba(18, 19, 22, 0.85); border: 1px solid ${project.theme.primaryColor}; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span style="font-size: 11px; color: ${project.theme.primaryColor}; text-transform: uppercase; font-weight: 700;">${card1Eyebrow}</span>
+            <h3 style="color: #FFF; font-size: 18px; margin: 8px 0 12px 0;">${card1Title}</h3>
+            <p style="color: #94A3B8; font-size: 13px; line-height: 1.5; margin-bottom: 20px;">
+              ${card1Desc}
+            </p>
+          </div>
+          <a href="${r2Url}" target="_blank" rel="noopener noreferrer" download="${zipName}" class="btn-primary" style="background: ${project.theme.primaryColor}; color: #FFF; text-align: center; padding: 12px 20px; border-radius: 8px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>${card1Btn}</span>
+            <span>&darr;</span>
+          </a>
+        </div>
+
+        <div class="download-card" style="background: rgba(18, 19, 22, 0.85); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px;">
+          <span style="font-size: 11px; color: #94A3B8; text-transform: uppercase; font-weight: 700;">${card2Eyebrow}</span>
+          <h3 style="color: #FFF; font-size: 18px; margin: 8px 0 16px 0;">${card2Title}</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            ${placementRows}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (window.originalDownloadCenterHTML) {
+    downloadSection.innerHTML = window.originalDownloadCenterHTML;
+  }
 }
 
 /**
@@ -2100,13 +2266,22 @@ async function applyI18n(lang, animate) {
   const updateNodes = () => {
     nodes.forEach((el) => {
       const key = el.getAttribute('data-i18n');
+      if (
+        (currentProject?.id === 'gsshop' || currentProject?.id === 'cosrx') &&
+        (key === 'nav.xexymix' || key === 'nav.meritz')
+      ) {
+        return;
+      }
       const translated = i18n.lookupKey(locale, key);
       if (translated !== null) {
         el.textContent = translated;
       }
       el.classList.remove('i18n-fading');
     });
-    if (currentProject) updateProjectHeroCopy(currentProject);
+    if (currentProject) {
+      updateProjectHeroCopy(currentProject);
+      applyProjectView(currentProject.id);
+    }
   };
 
   if (animate) {
@@ -2245,20 +2420,26 @@ function updateProjectHeroCopy(project) {
 function getProjectHotspots(project, manifest, locale) {
   const projectHotspots = project.hero && project.hero.hotspots;
   if (Array.isArray(projectHotspots) && projectHotspots.length) {
-    const image = resolveAssetPath(project.hero.backdropImage || '');
+    const backdropImage = resolveAssetPath(project.hero.backdropImage || '');
     return projectHotspots.map((hotspot, index) => {
       const coords = hotspot.coords || {};
+      const cutoutImage = hotspot.cutoutImage ? resolveAssetPath(hotspot.cutoutImage) : '';
+      const image = cutoutImage || backdropImage;
+      const title = t(locale, hotspot.titleKey, project.campaignTitle || project.brandName || hotspot.id);
+      const desc = t(locale, hotspot.descKey, project.category || '');
       return {
         id: hotspot.id,
         top: `${Number.isFinite(coords.y) ? coords.y : 50}%`,
         left: `${Number.isFinite(coords.x) ? coords.x : 50}%`,
         type: 'banner_preview',
-        badge: String(index + 1).padStart(2, '0'),
+        badge: hotspot.index || String(index + 1).padStart(2, '0'),
         color: project.theme && project.theme.primaryColor,
+        cutoutImage,
         data: {
           image,
-          title: t(locale, hotspot.titleKey, project.campaignTitle || project.brandName || hotspot.id),
-          desc: t(locale, hotspot.descKey, project.category || '')
+          cutoutImage,
+          title,
+          desc
         },
         i18n: {
           title: hotspot.titleKey,
@@ -2597,6 +2778,74 @@ function applyProjectView(projectId) {
       labelSpan.textContent = t(AppState.locale, 'keepsake.btn_download_zip', 'DOWNLOAD ALL 11 SIZES (.ZIP)');
     }
   }
+
+  /* Dynamic Header Nav Download Button */
+  const headerDownloadBtn =
+    document.querySelector('.header-download-btn') ||
+    document.querySelector('#btn-download-all') ||
+    document.querySelector('.hud-cta-download');
+  if (headerDownloadBtn) {
+    if (project.id === 'gsshop') {
+      headerDownloadBtn.setAttribute('href', 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/TASK_GSSHOP.zip');
+      headerDownloadBtn.setAttribute('download', 'TASK_GSSHOP.zip');
+      headerDownloadBtn.setAttribute('target', '_blank');
+      headerDownloadBtn.setAttribute('rel', 'noopener noreferrer');
+    } else if (project.id === 'cosrx') {
+      headerDownloadBtn.setAttribute('href', 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/TASK_COSRX.zip');
+      headerDownloadBtn.setAttribute('download', 'TASK_COSRX.zip');
+      headerDownloadBtn.setAttribute('target', '_blank');
+      headerDownloadBtn.setAttribute('rel', 'noopener noreferrer');
+    } else if (project.id === 'xexymix') {
+      headerDownloadBtn.setAttribute('href', resolveAssetPath(SHOWCASE_CONFIG.xexymixZipPath));
+      headerDownloadBtn.setAttribute('download', 'xexymix_11_sizes.zip');
+      headerDownloadBtn.removeAttribute('target');
+      headerDownloadBtn.removeAttribute('rel');
+    } else if (project.id === 'meritz') {
+      headerDownloadBtn.setAttribute('href', resolveAssetPath('deliverables/task2_meritz/meritz_partners_master.psd'));
+      headerDownloadBtn.setAttribute('download', 'meritz_partners_master.psd');
+      headerDownloadBtn.removeAttribute('target');
+      headerDownloadBtn.removeAttribute('rel');
+    } else if (project.downloads && project.downloads.packageZipUrl) {
+      headerDownloadBtn.setAttribute('href', project.downloads.packageZipUrl);
+      headerDownloadBtn.setAttribute('download', project.downloads.packageZipName || 'deliverables.zip');
+      headerDownloadBtn.setAttribute('target', '_blank');
+      headerDownloadBtn.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      headerDownloadBtn.setAttribute('href', '#deliverables-dock');
+      headerDownloadBtn.removeAttribute('download');
+      headerDownloadBtn.removeAttribute('target');
+      headerDownloadBtn.removeAttribute('rel');
+    }
+  }
+
+  /* Dynamic Sub-Nav Numbers & Labels (Neutralize 02 and 03 for GS SHOP / COSRX) */
+  const navLink02 = document.querySelector('a[href="#zone-xexymix"]');
+  const navLink03 = document.querySelector('a[href="#zone-meritz"]');
+  if (navLink02) {
+    if (project.id === 'gsshop' || project.id === 'cosrx') {
+      const neutral02 =
+        AppState.lang === 'ko'
+          ? '02 // 규격별 배너 스위트'
+          : AppState.lang === 'vi'
+            ? '02 // BỘ ẤN PHẨM'
+            : '02 // PLACEMENTS SUITE';
+      navLink02.textContent = neutral02;
+    } else {
+      navLink02.textContent = translate('nav.xexymix', '02 // XEXYMIX 11');
+    }
+  }
+  if (navLink03) {
+    if (project.id === 'gsshop' || project.id === 'cosrx') {
+      navLink03.style.display = 'none';
+      navLink03.textContent = '03 // CREATIVE SHOWCASE';
+    } else {
+      navLink03.style.display = '';
+      navLink03.textContent = translate('nav.meritz', '03 // MERITZ 3D');
+    }
+  }
+
+  /* Dynamic Footer Download Center */
+  renderDynamicDownloadCenter(project);
 }
 
 function handleHashChange() {

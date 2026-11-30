@@ -137,6 +137,63 @@
         "glyph_collision": "0px",
         "unicode_luni_encoding": "PASSED"
       }
+    },
+    "task3_cosrx_ulta": {
+      "title": "COSRX x ULTA Black Friday Option 2 (Obsidian Lab 3D)",
+      "canonical_master": "assets/brands/COSRX/cosrx_canonical_master_1200x1200.png",
+      "brand_palette": {
+        "carrot_orange": "#F26B1C",
+        "obsidian_lab": "#121316",
+        "warm_gold": "#E5B869",
+        "pure_white": "#FFFFFF"
+      },
+      "motion_layers": [
+        {
+          "layer_index": 1,
+          "id": "01_bg_backdrop",
+          "file": "./assets/cutouts/COSRX/01_bg_backdrop.png",
+          "z_index": 1,
+          "motion_role": "static_backdrop",
+          "parallax_depth": 0.0,
+          "container_query": { "left_pct": 0.0, "top_pct": 0.0, "width_pct": 100.0, "height_pct": 100.0 }
+        },
+        {
+          "layer_index": 2,
+          "id": "02_product_hero",
+          "file": "./assets/cutouts/COSRX/02_product_hero.png",
+          "z_index": 2,
+          "motion_role": "hero_stage_burst",
+          "parallax_depth": 0.25,
+          "container_query": { "left_pct": 13.0, "top_pct": 33.9, "width_pct": 74.0, "height_pct": 54.4 }
+        },
+        {
+          "layer_index": 3,
+          "id": "03_typography",
+          "file": "./assets/cutouts/COSRX/03_typography.png",
+          "z_index": 3,
+          "motion_role": "ui_headline_ribbon_lock",
+          "parallax_depth": 0.4,
+          "container_query": { "left_pct": 3.5, "top_pct": 0.2, "width_pct": 96.5, "height_pct": 37.8 }
+        },
+        {
+          "layer_index": 4,
+          "id": "04_feature_callout",
+          "file": "./assets/cutouts/COSRX/04_feature_callout.png",
+          "z_index": 4,
+          "motion_role": "ambient_texture_float",
+          "parallax_depth": 0.65,
+          "container_query": { "left_pct": 5.4, "top_pct": 36.0, "width_pct": 83.8, "height_pct": 27.2 }
+        },
+        {
+          "layer_index": 5,
+          "id": "05_promo_badge_cta",
+          "file": "./assets/cutouts/COSRX/05_promo_badge_cta.png",
+          "z_index": 5,
+          "motion_role": "ui_footer_dock_cta",
+          "parallax_depth": 0.15,
+          "container_query": { "left_pct": 6.0, "top_pct": 82.3, "width_pct": 88.0, "height_pct": 11.7 }
+        }
+      ]
     }
   },
   "hero_hotspots": [

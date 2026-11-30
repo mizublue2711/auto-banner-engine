@@ -90,13 +90,9 @@ auto-banner-engine/
       ├── deliverables/
         ├── cosrx/
           ├── cosrx_criteo_800x1200.png
-          ├── cosrx_criteo_800x1200.psd
           ├── cosrx_demandgen_1200x628.png
-          ├── cosrx_demandgen_1200x628.psd
           ├── cosrx_master_1200x1200.png
-          ├── cosrx_master_1200x1200.psd
           ├── cosrx_meta_1080x1920.png
-          ├── cosrx_meta_1080x1920.psd
           ├── layers/
         ├── gsshop/
           ├── gsshop_1200x600.png
@@ -107,6 +103,9 @@ auto-banner-engine/
       ├── cutouts/
         ├── corsx/
         ├── gsshop/
+          ├── 01_9_christmas_items_azure_blue.jpg
+          ├── 02_multi-layered-winter-giftbox-burst.png
+          ├── 03_3D-logo-CTA.png
           ├── snow_tier_1_back_blur.png
           ├── snow_tier_2_box_bed.png
           ├── snow_tier_3_front_blur.png
@@ -265,6 +264,7 @@ auto-banner-engine/
       ├── cosrx_meta_1080x1920_manifest.json
   ├── .wrangler/
     ├── tmp/
+      ├── pages-cJY4WH/
   ├── src/
     ├── sub_assemblies/
       ├── 3d/

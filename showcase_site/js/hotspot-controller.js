@@ -218,14 +218,30 @@ export class HotspotOverlayController {
     const downloadI18nAttr = i18n.cta_download ? ` data-i18n="${escapeHtml(i18n.cta_download)}"` : '';
     const zoomAttr = optionId ? ` data-open-zoom="${escapeHtml(optionId)}"` : '';
 
+    const hotspot = {
+      ...cfg,
+      ...data,
+      cutoutImage: cfg.cutoutImage || data.cutoutImage || ''
+    };
+
+    const imgMarkup = hotspot.cutoutImage ? `
+  <div class="hotspot-cutout-preview" style="margin-bottom: 12px; border-radius: 8px; overflow: hidden; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); cursor: pointer;" data-open-cutout-modal="${escapeHtml(hotspot.cutoutImage)}" data-cutout-title="${escapeHtml(titleText)}" data-cutout-desc="${escapeHtml(descText)}" data-cutout-badge="${escapeHtml(cfg.badge || '')}">
+    <img src="${escapeHtml(hotspot.cutoutImage)}" alt="${escapeHtml(hotspot.title || titleText || 'Cutout detail')}" style="width: 100%; height: auto; max-height: 180px; object-fit: contain; display: block;" />
+  </div>
+` : '';
+
     card.innerHTML = `
       <div class="hotspot-card-header">
         <span class="hotspot-card-tag"${tagI18nAttr}>${escapeHtml(tagText)}</span>
         <span class="hotspot-card-badge">PIN // ${escapeHtml(cfg.badge || '01')}</span>
       </div>
-      <div class="hotspot-card-thumb flyout-preview-wrapper"${zoomAttr} role="button" tabindex="0" aria-label="${escapeHtml(titleText)}">
-        <img class="flyout-card-banner-img" src="${escapeHtml(data.image || '')}" alt="${escapeHtml(titleText)}" loading="lazy" />
-      </div>
+      ${
+        hotspot.cutoutImage
+          ? imgMarkup
+          : `<div class="hotspot-card-thumb flyout-preview-wrapper"${zoomAttr} role="button" tabindex="0" aria-label="${escapeHtml(titleText)}">
+               <img class="flyout-card-banner-img" src="${escapeHtml(data.image || '')}" alt="${escapeHtml(titleText)}" loading="lazy" />
+             </div>`
+      }
       <h4 class="hotspot-card-title"${titleI18nAttr}>${escapeHtml(titleText)}</h4>
       <p class="hotspot-card-desc"${descI18nAttr}>${escapeHtml(descText)}</p>
       <div class="hotspot-card-actions">
@@ -234,7 +250,11 @@ export class HotspotOverlayController {
             ? `<button type="button" class="cyber-btn emerald-toggle is-active" data-open-zoom="${escapeHtml(optionId)}">
                  <span${zoomI18nAttr}>${escapeHtml(zoomLabel)}</span>
                </button>`
-            : ''
+            : (hotspot.cutoutImage
+                ? `<button type="button" class="cyber-btn emerald-toggle is-active" data-open-cutout-modal="${escapeHtml(hotspot.cutoutImage)}" data-cutout-title="${escapeHtml(titleText)}" data-cutout-desc="${escapeHtml(descText)}" data-cutout-badge="${escapeHtml(cfg.badge || '')}">
+                     <span${zoomI18nAttr}>${escapeHtml(zoomLabel)}</span>
+                   </button>`
+                : '')
         }
         ${
           data.download
@@ -246,7 +266,7 @@ export class HotspotOverlayController {
       </div>
     `;
 
-    const previewImg = card.querySelector('.flyout-card-banner-img');
+    const previewImg = card.querySelector('.flyout-card-banner-img, .hotspot-cutout-preview img');
     if (previewImg) {
       previewImg.addEventListener('load', () => {
         if (this.activeId === cfg.id) {
@@ -498,6 +518,15 @@ export class HotspotOverlayController {
           const img = thumb.querySelector('img');
           if (img) img.setAttribute('alt', accessibleTitle);
         }
+
+        const cutoutPreview = entry.cardEl.querySelector('.hotspot-cutout-preview img');
+        if (cutoutPreview) {
+          cutoutPreview.setAttribute('alt', accessibleTitle);
+        }
+        const cutoutModals = entry.cardEl.querySelectorAll('[data-open-cutout-modal]');
+        cutoutModals.forEach((modalTrigger) => {
+          modalTrigger.setAttribute('data-cutout-title', accessibleTitle);
+        });
       }
     });
 

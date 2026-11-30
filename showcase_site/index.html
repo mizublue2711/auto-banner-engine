@@ -21,31 +21,37 @@
   <link rel="stylesheet" href="css/hotspot-controller.css" />
 </head>
 <body class="blueprint-canvas">
-  <!-- Global Fixed HUD Header -->
-  <header class="hud-header" role="banner">
-    <div class="shell-container hud-inner">
-      <a href="#zone-hero" class="hud-brand" aria-label="AUTO-BANNER // ENGINE">
-        <span class="beacon-dot" aria-hidden="true"></span>
-        <span>AUTO-BANNER // ENGINE</span>
-      </a>
+  <!-- Global Cybernetic Header (Single Unified Sticky Header) -->
+  <header class="cyber-header">
+    <div class="cyber-header-inner">
+      <!-- Left: Brand / System Identity -->
+      <div class="header-brand">
+        <span class="system-status-dot"></span>
+        <span class="brand-title">AUTO BANNER ENGINE</span>
+        <span class="brand-version">// PROD v2.0</span>
+      </div>
 
-      <nav class="hud-nav project-tabs-nav" aria-label="Primary Navigation">
+      <!-- Center: Segmented Brand Project Tabs -->
+      <nav class="project-tabs-capsule">
         <a href="#xexymix" class="project-tab-btn" data-project="xexymix">⚡ XEXYMIX 360N</a>
-        <a href="#meritz" class="project-tab-btn" data-project="meritz">🏛️ Meritz Partners</a>
-        <a href="#gsshop" class="project-tab-btn" data-project="gsshop">🎄 GS SHOP (Winter Live)</a>
+        <a href="#meritz" class="project-tab-btn" data-project="meritz">🏛️ MERITZ PARTNERS</a>
+        <a href="#gsshop" class="project-tab-btn" data-project="gsshop">🎄 GS SHOP LIVE</a>
         <a href="#cosrx" class="project-tab-btn" data-project="cosrx">✨ COSRX × ULTA</a>
-        <a href="#zone-hero" class="ghost-nav-link" data-i18n="nav.overview"></a>
-        <a href="#zone-xexymix" class="ghost-nav-link" data-i18n="nav.xexymix"></a>
-        <a href="#zone-meritz" class="ghost-nav-link" data-i18n="nav.meritz"></a>
-        <a href="#zone-under-the-hood" class="ghost-nav-link" data-i18n="nav.telemetry"></a>
-        <a href="#zone-manifest-engine" class="ghost-nav-link" data-i18n="nav.engine"></a>
       </nav>
 
-      <div class="hud-actions">
-        <div class="lang-switcher-pill" role="group" aria-label="Language Selector"><button class="lang-btn active" data-lang="ko">KO</button><button class="lang-btn" data-lang="en">EN</button><button class="lang-btn" data-lang="vi">VI</button></div>
-        <a href="#deliverables-dock" class="hud-cta-download">
-          <span data-i18n="nav.download"></span>
-          <span aria-hidden="true">&darr;</span>
+      <!-- Right: Language Switcher & Download CTA -->
+      <div class="header-actions">
+        <!-- Language Pill Switcher -->
+        <div class="lang-switcher-pill">
+          <button type="button" class="lang-btn" data-lang="ko">KO</button>
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        </div>
+
+        <!-- Action Button -->
+        <a href="#download-section" id="btn-header-download" class="header-cta-btn header-download-btn">
+          <span>DOWNLOAD ASSETS</span>
+          <span class="cta-arrow">&darr;</span>
         </a>
       </div>
     </div>
@@ -184,7 +190,8 @@
 
   <!-- Zone 06: Footer Deliverables Dock -->
   <footer id="deliverables-dock" class="deliverables-dock" role="contentinfo">
-    <div class="shell-container dock-grid">
+    <div id="download-section"></div>
+    <div id="zone-download" class="shell-container download-center dock-grid">
       <div>
         <div class="hud-brand">
           <span class="beacon-dot" aria-hidden="true"></span>

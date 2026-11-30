@@ -39,21 +39,27 @@ export const gsshopProject = {
     hotspots: [
       {
         id: "pin-stage",
+        index: "01",
         coords: { x: 50, y: 56 },
         titleKey: "gsshop.hotspot_stage_title",
-        descKey: "gsshop.hotspot_stage_desc"
+        descKey: "gsshop.hotspot_stage_desc",
+        cutoutImage: "./assets/cutouts/gsshop/01_9_christmas_items_azure_blue.jpg"
       },
       {
         id: "pin-live-badge",
+        index: "02",
         coords: { x: 22, y: 18 },
         titleKey: "gsshop.hotspot_live_title",
-        descKey: "gsshop.hotspot_live_desc"
+        descKey: "gsshop.hotspot_live_desc",
+        cutoutImage: "./assets/cutouts/gsshop/02_multi-layered-winter-giftbox-burst.png"
       },
       {
         id: "pin-cta",
+        index: "03",
         coords: { x: 50, y: 88 },
         titleKey: "gsshop.hotspot_cta_title",
-        descKey: "gsshop.hotspot_cta_desc"
+        descKey: "gsshop.hotspot_cta_desc",
+        cutoutImage: "./assets/cutouts/gsshop/03_3D-logo-CTA.png"
       }
     ]
   },

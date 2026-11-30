@@ -1,4 +1,5 @@
 import { gsshopProject } from './projects/gsshop.project.js';
+import { cosrxProject } from './projects/cosrx.project.js';
 
 /**
  * Single Source of Truth for all Showcase Projects
@@ -6,6 +7,7 @@ import { gsshopProject } from './projects/gsshop.project.js';
 
 export const PROJECTS_REGISTRY = {
   gsshop: gsshopProject,
+  cosrx: cosrxProject,
   xexymix: {
     id: "xexymix",
     hash: "#xexymix",
@@ -44,7 +46,7 @@ export const PROJECTS_REGISTRY = {
   }
 };
 
-export const DEFAULT_PROJECT_ID = 'gsshop';
+export const DEFAULT_PROJECT_ID = 'cosrx';
 
 export function getProjectByHash(hash) {
   const cleanId = (hash || '').replace(/^#/, '').toLowerCase();

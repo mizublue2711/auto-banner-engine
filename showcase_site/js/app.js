@@ -213,7 +213,11 @@ const AppState = {
   ingestionSource: 'ASYNC_FETCH',
   fallbackNotice: null,
   keepsakeFolder: null,
+  keepsakeProjectId: null,
+  keepsakeItemsSignature: null,
+  keepsakeFolderClickHandlerBound: false,
   hotspotController: null,
+  hotspotProjectId: null,
   heroStage: null,
   heroStageInitialized: false,
   heroStageFallback: false,
@@ -771,17 +775,7 @@ function renderZoneHero(manifest, locale) {
     `;
   }
 
-  /* Mount Decoupled 2D Hotspot Overlay Controller once from manifest.hero_hotspots; sync locale in-place */
-  if (!AppState.hotspotController) {
-    AppState.hotspotController = new HotspotOverlayController({
-      container: viewport,
-      hotspots: Array.isArray(manifest.hero_hotspots) ? manifest.hero_hotspots : [],
-      lang: AppState.lang,
-      locale
-    });
-  } else {
-    AppState.hotspotController.setLocale(locale, AppState.lang);
-  }
+  syncProjectHotspots(currentProject, manifest, locale);
 
   /* Instantiate HeroThreeStage once; preserve WebGL stage across KO/EN/VI language switches */
   const threeContainer = document.getElementById('hero-three-container');
@@ -898,41 +892,27 @@ function renderZoneXexymix(manifest, locale) {
     }
   }
 
-  /* Initialize Standalone KeepsakeFolder once; update locale in-place on language switches */
-  if (typeof window.KeepsakeFolder === 'function') {
-    if (!AppState.keepsakeFolder) {
-      AppState.keepsakeFolder = new window.KeepsakeFolder({
-        containerSelector: '#zone-xexymix .keepsake-container',
-        items: placements,
-        tabLabel: 'ARCHIVE // XEXYMIX_11_RATIOS',
-        resolveAssetPath,
-        lang: AppState.lang,
-        locale
-      });
-
-      /* Desktop click on any expanded Keepsake ratio card launches Live Parametric Assembly preview */
-      const keepsakeContainer = mount.querySelector('.keepsake-container');
-      if (keepsakeContainer) {
-        keepsakeContainer.addEventListener('click', (event) => {
-          const isCoarse =
-            typeof window !== 'undefined' &&
-            window.matchMedia &&
-            window.matchMedia('(pointer: coarse)').matches;
-          if (isCoarse) return;
-          const root = keepsakeContainer.querySelector('[data-keepsake-root]');
-          if (!root || !root.classList.contains('is-expanded')) return;
-          const slot = event.target.closest('.keepsake-card-slot');
-          if (!slot) return;
-          const placementId = slot.getAttribute('data-placement-id');
-          if (placementId && AppState.manifest) {
-            openRatioPreviewModal(AppState.manifest, placementId);
-          }
-        });
+  const keepsakeContainer = mount.querySelector('.keepsake-container');
+  if (keepsakeContainer && !AppState.keepsakeFolderClickHandlerBound) {
+    keepsakeContainer.addEventListener('click', (event) => {
+      const isCoarse =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(pointer: coarse)').matches;
+      if (isCoarse) return;
+      const root = keepsakeContainer.querySelector('[data-keepsake-root]');
+      if (!root || !root.classList.contains('is-expanded')) return;
+      const slot = event.target.closest('.keepsake-card-slot');
+      if (!slot) return;
+      const placementId = slot.getAttribute('data-placement-id');
+      if (placementId && placements.some((placement) => String(placement.id) === placementId)) {
+        openRatioPreviewModal(manifest, placementId);
       }
-    } else {
-      AppState.keepsakeFolder.setLocale(locale, AppState.lang);
-    }
+    });
+    AppState.keepsakeFolderClickHandlerBound = true;
   }
+
+  renderKeepsakeFolder(currentProject || { id: 'xexymix', brandName: 'XEXYMIX', placements }, locale);
 }
 
 /**
@@ -1054,7 +1034,7 @@ function closeShowcaseModal(modal) {
     teardownAssemblyStage(activeCanvas);
   }
   modal.classList.remove('is-open');
-  if (AppState.heroStage && typeof AppState.heroStage.resume === 'function') {
+  if (currentProject && currentProject.id === 'meritz' && AppState.heroStage && typeof AppState.heroStage.resume === 'function') {
     AppState.heroStage.resume();
   }
 }
@@ -1879,6 +1859,7 @@ async function applyI18n(lang, animate) {
       }
       el.classList.remove('i18n-fading');
     });
+    if (currentProject) updateProjectHeroCopy(currentProject);
   };
 
   if (animate) {
@@ -1976,64 +1957,215 @@ class ChristmasSnowfall {
 let activeSnowEffect = null;
 let currentProject = null;
 
+function updateProjectHeroCopy(project) {
+  const badge = document.querySelector('#zone-hero .hero-meta-row .amber-badge');
+  const heading = document.getElementById('hero-heading');
+  const subtitle = document.querySelector('#zone-hero .hero-lead');
+  const badgeText = t(AppState.locale, `${project.id}.hero_badge`, project.brandName || project.category || '');
+  const titleKey = (project.hero && project.hero.titleKey) || `${project.id}.hero_title`;
+  const subtitleKey = (project.hero && project.hero.subtitleKey) || `${project.id}.hero_subtitle`;
+  const titleText = t(AppState.locale, titleKey, project.campaignTitle || project.brandName || '');
+  const meritzSubtitleFallback =
+    project.id === 'meritz' &&
+    AppState.manifest &&
+    AppState.manifest.tasks &&
+    AppState.manifest.tasks.task2_meritz
+      ? t(AppState.locale, 'task2_meritz.description', '')
+      : '';
+  const subtitleText = t(AppState.locale, subtitleKey, meritzSubtitleFallback);
+
+  if (badge) badge.textContent = badgeText;
+  if (subtitle) subtitle.textContent = subtitleText;
+  if (!heading) return;
+
+  const titlePrefix = heading.children[0];
+  const separator = heading.children[1];
+  const titleSuffix = heading.children[2];
+  if (!titlePrefix || !separator || !titleSuffix) {
+    heading.textContent = titleText;
+    return;
+  }
+
+  const parts = titleText.split(/\s+—\s+/, 2);
+  const prefix = parts.length > 1 ? parts[0] : (project.brandName || titleText);
+  const suffix = parts.length > 1 ? parts[1] : (prefix === titleText ? '' : titleText);
+  titlePrefix.textContent = prefix;
+  titleSuffix.textContent = suffix;
+  separator.hidden = !suffix;
+  titleSuffix.hidden = !suffix;
+}
+
+function getProjectHotspots(project, manifest, locale) {
+  const projectHotspots = project.hero && project.hero.hotspots;
+  if (Array.isArray(projectHotspots) && projectHotspots.length) {
+    const image = resolveAssetPath(project.hero.backdropImage || '');
+    return projectHotspots.map((hotspot, index) => {
+      const coords = hotspot.coords || {};
+      return {
+        id: hotspot.id,
+        top: `${Number.isFinite(coords.y) ? coords.y : 50}%`,
+        left: `${Number.isFinite(coords.x) ? coords.x : 50}%`,
+        type: 'banner_preview',
+        badge: String(index + 1).padStart(2, '0'),
+        color: project.theme && project.theme.primaryColor,
+        data: {
+          image,
+          title: t(locale, hotspot.titleKey, project.campaignTitle || project.brandName || hotspot.id),
+          desc: t(locale, hotspot.descKey, project.category || '')
+        },
+        i18n: {
+          title: hotspot.titleKey,
+          desc: hotspot.descKey
+        }
+      };
+    });
+  }
+
+  return manifest && Array.isArray(manifest.hero_hotspots) ? manifest.hero_hotspots : [];
+}
+
+function syncProjectHotspots(project, manifest, locale) {
+  const container = document.querySelector('#zone-hero [data-viewport="hero-cad"]');
+  if (!container || !project) return;
+
+  const projectHasHotspots =
+    project.hero && Array.isArray(project.hero.hotspots) && project.hero.hotspots.length > 0;
+  const manifestHasHotspots = manifest && Array.isArray(manifest.hero_hotspots);
+  if (!projectHasHotspots && !manifestHasHotspots) {
+    if (AppState.hotspotController) {
+      AppState.hotspotController.destroy();
+      AppState.hotspotController = null;
+    }
+    AppState.hotspotProjectId = project.id;
+    return;
+  }
+
+  if (AppState.hotspotController && AppState.hotspotProjectId !== project.id) {
+    AppState.hotspotController.destroy();
+    AppState.hotspotController = null;
+  }
+
+  if (!AppState.hotspotController) {
+    AppState.hotspotController = new HotspotOverlayController({
+      container,
+      hotspots: getProjectHotspots(project, manifest, locale),
+      lang: AppState.lang,
+      locale
+    });
+  } else {
+    AppState.hotspotController.setLocale(locale, AppState.lang);
+  }
+
+  AppState.hotspotProjectId = project.id;
+}
+
+function renderKeepsakeFolder(project, locale) {
+  const container = document.querySelector('#zone-xexymix .keepsake-container');
+  if (!container || typeof window.KeepsakeFolder !== 'function' || !project) return;
+
+  const fallbackPlacements =
+    AppState.manifest &&
+    AppState.manifest.tasks &&
+    AppState.manifest.tasks.task1_xexymix
+      ? AppState.manifest.tasks.task1_xexymix.placements
+      : [];
+  const placements = Array.isArray(project.placements) ? project.placements : fallbackPlacements;
+  const items = (placements || []).map((placement, index) => ({
+    ...placement,
+    file: placement.file || placement.staticUrl || placement.previewUrl || '',
+    name: placement.name || placement.label || `${project.brandName || project.id} ${index + 1}`,
+    ratio: placement.ratio || placement.aspectRatio || '',
+    resolution:
+      placement.resolution ||
+      (placement.width && placement.height ? `${placement.width}x${placement.height}` : '')
+  }));
+  const itemsSignature = items.map((item) => `${item.id || ''}:${item.file}`).join('|');
+
+  if (
+    AppState.keepsakeFolder &&
+    AppState.keepsakeProjectId === project.id &&
+    AppState.keepsakeItemsSignature === itemsSignature
+  ) {
+    AppState.keepsakeFolder.setLocale(locale, AppState.lang);
+    return;
+  }
+
+  if (AppState.keepsakeFolder) {
+    AppState.keepsakeFolder.destroy();
+  }
+
+  AppState.keepsakeFolder = new window.KeepsakeFolder({
+    containerSelector: container,
+    items,
+    tabLabel:
+      project.id === 'xexymix'
+        ? 'ARCHIVE // XEXYMIX_11_RATIOS'
+        : `${project.brandName || project.id} // ${items.length} PLACEMENTS`,
+    resolveAssetPath,
+    lang: AppState.lang,
+    locale
+  });
+  AppState.keepsakeProjectId = project.id;
+  AppState.keepsakeItemsSignature = itemsSignature;
+}
+
 function applyProjectView(projectId) {
-  console.log('[Router] Applying project view:', projectId);
   const project = PROJECTS_REGISTRY[projectId] || PROJECTS_REGISTRY[DEFAULT_PROJECT_ID];
-
   if (!project) return;
-
   currentProject = project;
 
-  // 1. Update Tab Buttons Active Class
-  const tabs = document.querySelectorAll('.project-tab-btn, [data-project]');
-  tabs.forEach(btn => {
+  console.log('[Router] Switched to project:', project.id);
+
+  document.querySelectorAll('.project-tab-btn, [data-project]').forEach((btn) => {
     const pId = btn.getAttribute('data-project') || btn.getAttribute('href')?.replace('#', '');
     btn.classList.toggle('active', pId === project.id);
   });
 
-  // 2. Identify the exact Hero mount and backdrop
-  const heroContainer = document.querySelector('#zone-hero') ||
-                        document.querySelector('.hero-cad-viewport');
+  const isMeritz = project.id === 'meritz';
+  const threeContainer = document.getElementById('hero-three-container');
+  const heroCanvasWrap = document.querySelector('#zone-hero .hero-cad-canvas-wrap');
 
-  if (heroContainer) {
+  if (threeContainer) {
+    threeContainer.style.display = isMeritz ? '' : 'none';
+    if (AppState.heroStage) {
+      if (isMeritz && typeof AppState.heroStage.resume === 'function') {
+        AppState.heroStage.resume();
+      } else if (!isMeritz && typeof AppState.heroStage.pause === 'function') {
+        AppState.heroStage.pause();
+      }
+    }
+  }
+
+  if (heroCanvasWrap) {
+    let backdrop = heroCanvasWrap.querySelector('.hero-backdrop-img');
+    if (!isMeritz && project.hero && project.hero.backdropImage) {
+      if (!backdrop) {
+        backdrop = document.createElement('img');
+        backdrop.className = 'hero-backdrop-img';
+        backdrop.alt = project.brandName || project.campaignTitle || '';
+        backdrop.style.cssText =
+          'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0;pointer-events:none;';
+        heroCanvasWrap.prepend(backdrop);
+      }
+      backdrop.src = resolveAssetPath(project.hero.backdropImage);
+      backdrop.alt = project.brandName || project.campaignTitle || '';
+      backdrop.hidden = false;
+    } else if (backdrop) {
+      backdrop.hidden = true;
+    }
+
     if (activeSnowEffect) {
       activeSnowEffect.destroy();
       activeSnowEffect = null;
     }
-    if (project.hero && project.hero.enableSnowEffect) {
-      activeSnowEffect = new ChristmasSnowfall(heroContainer);
-    }
-
-    const heroImg = heroContainer.querySelector('img') ||
-                    document.querySelector('.hero-backdrop-img') ||
-                    document.querySelector('#hero-main-img');
-    if (heroImg && project.hero && project.hero.backdropImage) {
-      heroImg.src = project.hero.backdropImage;
+    if (project.hero && project.hero.enableSnowEffect === true) {
+      activeSnowEffect = new ChristmasSnowfall(heroCanvasWrap);
     }
   }
 
-  // 3. Render Banner Cards in the exact Keepsake grid
-  const cardsContainer = document.querySelector('#zone-xexymix .keepsake-container');
-
-  if (cardsContainer && project.placements) {
-    cardsContainer.innerHTML = '';
-    project.placements.forEach(placement => {
-      const card = document.createElement('div');
-      card.className = 'keepsake-card';
-      card.innerHTML = `
-        <div class="card-inner">
-          <div class="card-header">
-            <h4>${placement.label}</h4>
-            <span>${placement.width}x${placement.height} (${placement.aspectRatio})</span>
-          </div>
-          <div class="card-media">
-            <img src="${placement.staticUrl}" alt="${placement.label}" loading="lazy" style="max-width:100%;height:auto;border-radius:8px;" />
-          </div>
-        </div>
-      `;
-      cardsContainer.appendChild(card);
-    });
-  }
+  updateProjectHeroCopy(project);
+  syncProjectHotspots(project, AppState.manifest, AppState.locale);
+  renderKeepsakeFolder(project, AppState.locale);
 }
 
 function handleHashChange() {

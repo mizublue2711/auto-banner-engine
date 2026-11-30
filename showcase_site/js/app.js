@@ -2126,7 +2126,7 @@ function applyProjectView(projectId) {
   const heroCanvasWrap = document.querySelector('#zone-hero .hero-cad-canvas-wrap');
 
   if (threeContainer) {
-    threeContainer.style.display = isMeritz ? '' : 'none';
+    threeContainer.style.display = isMeritz ? 'block' : 'none';
     if (AppState.heroStage) {
       if (isMeritz && typeof AppState.heroStage.resume === 'function') {
         AppState.heroStage.resume();
@@ -2138,6 +2138,7 @@ function applyProjectView(projectId) {
 
   if (heroCanvasWrap) {
     let backdrop = heroCanvasWrap.querySelector('.hero-backdrop-img');
+    const fallbackImage = heroCanvasWrap.querySelector('#hero-fallback-img');
     if (!isMeritz && project.hero && project.hero.backdropImage) {
       if (!backdrop) {
         backdrop = document.createElement('img');
@@ -2150,8 +2151,14 @@ function applyProjectView(projectId) {
       backdrop.src = resolveAssetPath(project.hero.backdropImage);
       backdrop.alt = project.brandName || project.campaignTitle || '';
       backdrop.hidden = false;
+      backdrop.style.display = '';
     } else if (backdrop) {
       backdrop.hidden = true;
+      backdrop.style.display = 'none';
+    }
+    if (fallbackImage) {
+      fallbackImage.hidden = isMeritz;
+      fallbackImage.style.display = isMeritz ? 'none' : '';
     }
 
     if (activeSnowEffect) {

@@ -88,13 +88,9 @@ auto-banner-engine/
       ├── deliverables/
         ├── cosrx/
           ├── cosrx_criteo_800x1200.png
-          ├── cosrx_criteo_800x1200.psd
           ├── cosrx_demandgen_1200x628.png
-          ├── cosrx_demandgen_1200x628.psd
           ├── cosrx_master_1200x1200.png
-          ├── cosrx_master_1200x1200.psd
           ├── cosrx_meta_1080x1920.png
-          ├── cosrx_meta_1080x1920.psd
         ├── gsshop/
           ├── gsshop_1200x600.png
           ├── gsshop_300x250.png
@@ -257,6 +253,8 @@ auto-banner-engine/
       ├── cosrx_demandgen_1200x628_manifest.json
       ├── cosrx_master_manifest.json
       ├── cosrx_meta_1080x1920_manifest.json
+  ├── .wrangler/
+    ├── tmp/
   ├── src/
     ├── sub_assemblies/
       ├── 3d/
